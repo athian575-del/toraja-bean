@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="{{ renderer_version }}">
+  <title>{{ document.title }} - {{ document.number_range or document.number }}</title>
+  <style>
+    /* FORMAT HEMAT KERTAS: A5 Landscape (210mm x 148mm) */
+    /* Margin kiri 22mm untuk ruang staples / klip nota fisik tanpa menutupi teks */
+    @page {
+      size: A5 landscape;
+      margin: 8mm 9mm 7mm 22mm;
+      @bottom-left {
+        content: "Slip Rekap Klip Nota • Rentang: {{ document.number_range or document.number }}";
+        font: 7pt Arial, sans-serif;
+        color: #64748b;
+      }
+      @bottom-right {
+        content: "Halaman " counter(page) " / " counter(pages);
+        font: 7pt Arial, sans-serif;
+        color: #64748b;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #0f172a;
+      font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+      font-size: 8pt;
+      line-height: 1.25;
+    }
+
+    /* HEADER & IDENTITAS */
+    .top-bar {
+      display: table;
+      width: 100%;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 2mm;
+      margin-bottom: 2.5mm;
+    }
+    .top-left {
+      display: table-cell;
+      vertical-align: top;
+      width: 60%;
+    }
+    .top-right {
+      display: table-cell;
+      vertical-align: top;
+      width: 40%;
+      text-align: right;
+    }
+    .branch-name {
+      font-size: 11pt;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .doc-title {
+      font-size: 9.5pt;
+      font-weight: 800;
+      color: #1e3a8a;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 0.5mm;
+    }
+    .branch-sub {
+      font-size: 7pt;
+      color: #64748b;
+      margin-top: 0.5mm;
+    }
+
+    /* KOTAK INDEKS NOMOR SISTEM */
+    .index-box {
+      display: inline-block;
+      border: 1.5px solid #1e3a8a;
+      background: #f8fafc;
+      padding: 1.5mm 3mm;
+      border-radius: 1.5mm;
+      text-align: right;
+    }
+    .index-label {
+      font-size: 6.5pt;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #475569;
+    }
+    .index-number {
+      font-size: 10pt;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 0.5mm;
+    }
+
+    /* TABEL REKAPITULASI MULTI-NOTA (BISA BERISI BEBERAPA NOTA DALAM 1 KLIP) */
+    .table-rekap {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2.5mm;
+      font-size: 7.5pt;
+    }
+    .table-rekap th {
+      background: #f1f5f9;
+      border: 1px solid #94a3b8;
+      padding: 1.2mm 1.5mm;
+      text-align: left;
+      font-weight: 700;
+      color: #1e293b;
+      text-transform: uppercase;
+      font-size: 7pt;
+    }
+    .table-rekap td {
+      border: 1px solid #cbd5e1;
+      padding: 1.2mm 1.5mm;
+      vertical-align: middle;
+    }
+    .align-right { text-align: right !important; }
+    .align-center { text-align: center !important; }
+    
+    /* STYLING BARIS VOID (NOMOR TETAP MUNCUL UNTUK KEABSAHAN AUDIT NOMOR URUT) */
+    .row-void {
+      background: #fff1f2 !important;
+      color: #991b1b;
+    }
+    .row-void td {
+      border-color: #fca5a5;
+    }
+    .void-badge {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      font-weight: 800;
+      font-size: 6.5pt;
+      padding: 0.2mm 1.5mm;
+      border-radius: 0.8mm;
+      text-transform: uppercase;
+      margin-right: 1mm;
+      letter-spacing: 0.5px;
+    }
+    .void-text {
+      font-weight: 700;
+      color: #b91c1c;
+      font-style: italic;
+    }
+
+    /* HIGHLIGHT NOMOR ASLI NOTA TOKO */
+    .nota-highlight {
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 700;
+      color: #854d0e;
+      background: #fef9c3;
+      padding: 0.2mm 1mm;
+      border-radius: 0.8mm;
+      border: 0.5px dashed #ca8a04;
+    }
+
+    /* KOTAK CHECKBOX FISIK SIMPEL (1 KOLOM RINGKAS TANPA PARAGRAF PANJANG) */
+    .chk-cell {
+      font-size: 11pt;
+      line-height: 1;
+      font-weight: 700;
+      text-align: center;
+      width: 48px;
+    }
+    .chk-ada {
+      color: #16a34a;
+    }
+    .chk-belum {
+      color: #475569;
+    }
+    .chk-hilang {
+      display: inline-block;
+      color: #b91c1c;
+      background: #fee2e2;
+      border: 0.5px solid #ef4444;
+      font-size: 6.5pt;
+      font-weight: 800;
+      padding: 0.4mm 1.2mm;
+      border-radius: 0.8mm;
+      letter-spacing: 0.3px;
+    }
+
+    /* FOOTER TOTAL & SUMMARY */
+    .rekap-total-row td {
+      background: #f8fafc;
+      font-weight: 800;
+      border-top: 1.5px solid #0f172a;
+      font-size: 8pt;
+    }
+    .bottom-summary {
+      display: table;
+      width: 100%;
+      margin-bottom: 2mm;
+    }
+    .terbilang-box {
+      display: table-cell;
+      width: 62%;
+      vertical-align: middle;
+      font-style: italic;
+      font-size: 7pt;
+      color: #334155;
+      padding-right: 3mm;
+    }
+    .total-box {
+      display: table-cell;
+      width: 38%;
+      vertical-align: middle;
+      text-align: right;
+    }
+    .grand-total-val {
+      font-size: 10.5pt;
+      font-weight: 800;
+      font-family: "Courier New", Courier, monospace;
+      color: #0f172a;
+    }
+
+    /* PETUNJUK RINGKAS 1 BARIS */
+    .simple-instruction {
+      font-size: 6.8pt;
+      color: #64748b;
+      margin-bottom: 2mm;
+      border-left: 2px solid #3b82f6;
+      padding-left: 2mm;
+    }
+
+    /* LEMBAR PARAF 3 KOLOM */
+    .signatures-grid {
+      display: table;
+      width: 100%;
+      border-top: 1px dotted #94a3b8;
+      padding-top: 1.5mm;
+    }
+    .sig-col {
+      display: table-cell;
+      width: 33.33%;
+      text-align: center;
+      font-size: 7pt;
+      vertical-align: top;
+    }
+    .sig-role {
+      color: #475569;
+      font-weight: 600;
+    }
+    .sig-line {
+      margin-top: 7mm;
+      border-top: 1px solid #334155;
+      width: 75%;
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: 700;
+      color: #0f172a;
+      padding-top: 0.5mm;
+    }
+  </style>
+</head>
+<body>
+  {% if watermark %}<div class="watermark">{{ watermark }}</div>{% endif %}
+
+  <!-- 1. HEADER & INDEKS PENOMORAN BATCH -->
+  <div class="top-bar">
+    <div class="top-left">
+      <div class="branch-name">{{ branch.name }}</div>
+      <div class="doc-title">&#128206; LEMBAR REKAP BUKTI KLIP NOTA</div>
+      <div class="branch-sub">
+        {% if branch.address %}{{ branch.address }}{% endif %}
+        {% if branch.contact %} • Telp: {{ branch.contact }}{% endif %}
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="index-box">
+        <div class="index-label">Rentang No. Registrasi Sistem</div>
+        <div class="index-number">{{ document.number_range or document.number }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. PETUNJUK RINGKAS SATU BARIS -->
+  <div class="simple-instruction">
+    <strong>Petunjuk Arsip:</strong> Klip/staples seluruh nota fisik asli di belakang lembar rekap ini. Beri tanda centang manual pada kolom <strong>[ ] Nota Fisik</strong> saat nota diterima di meja, lalu lakukan flag status di aplikasi komputer. Nomor bertanda <strong>VOID</strong> tetap dicantumkan sebagai bukti keabsahan urutan nomor sistem.
+  </div>
+
+  <!-- 3. TABEL REKAPITULASI TRANSAKSI (MULTI-NOTA & DUKUNGAN BARIS VOID) -->
+  <table class="table-rekap">
+    <thead>
+      <tr>
+        <th style="width: 20px;" class="align-center">No</th>
+        <th style="width: 82px;">No. Sistem</th>
+        <th style="width: 62px;" class="align-center">Tanggal</th>
+        <th style="width: 95px;">No. Asli Nota</th>
+        <th>Rekanan / Uraian Belanja</th>
+        <th style="width: 60px;">Proyek</th>
+        <th style="width: 90px;" class="align-right">Nilai (Rp)</th>
+        <th style="width: 55px;" class="align-center">Nota Fisik</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in items %}
+        {% if row.is_void %}
+        <!-- BARIS TRANSAKSI VOID (NOMOR TETAP ADA DEMI KEABSAHAN NOMOR URUT) -->
+        <tr class="row-void">
+          <td class="align-center">{{ loop.index }}</td>
+          <td><strong style="font-family: monospace;">{{ row.kode }}</strong></td>
+          <td class="align-center">{{ row.tanggal }}</td>
+          <td><span style="color: #991b1b;">-</span></td>
+          <td colspan="2">
+            <span class="void-badge">VOID / BATAL</span>
+            <span class="void-text">*** DIBATALKAN &amp; TIDAK DIGUNAKAN ***{% if row.void_reason %} (Alasan: {{ row.void_reason }}){% endif %}</span>
+          </td>
+          <td class="align-right" style="font-weight: 700; text-decoration: line-through; color: #991b1b;">Rp 0</td>
+          <td class="align-center" style="font-size: 7pt; font-weight: 700; color: #991b1b;">BATAL</td>
+        </tr>
+        {% else %}
+        <!-- BARIS TRANSAKSI AKTIF -->
+        <tr>
+          <td class="align-center">{{ loop.index }}</td>
+          <td><strong style="font-family: monospace;">{{ row.kode }}</strong></td>
+          <td class="align-center">{{ row.tanggal }}</td>
+          <td>
+            {% if row.no_ref_eksternal %}
+              <span class="nota-highlight">{{ row.no_ref_eksternal }}</span>
+            {% else %}
+              <span style="color: #94a3b8; font-style: italic;">(Tanpa Nota)</span>
+            {% endif %}
+          </td>
+          <td>
+            <strong>{{ row.vendor_nama or '-' }}</strong>
+            {% if row.keterangan %}<div style="font-size: 6.8pt; color: #475569;">{{ row.keterangan }}</div>{% endif %}
+            {% if row.nota_fisik_status == 'HILANG' and row.nota_fisik_catatan %}
+              <div style="font-size: 6.5pt; color: #b91c1c; margin-top: 0.3mm;"><strong>Catatan Hilang:</strong> {{ row.nota_fisik_catatan }}</div>
+            {% endif %}
+          </td>
+          <td>{{ row.cost_center or '-' }}</td>
+          <td class="align-right"><strong>{{ row.total_sen|format_sen }}</strong></td>
+          <!-- KOLOM CHECKBOX SIMPEL TANPA 2 HALAMAN -->
+          <td class="align-center chk-cell">
+            {% if row.nota_fisik_status == 'ADA' %}
+              <span class="chk-ada" title="Fisik sudah lengkap">&#9745;</span>
+            {% elif row.nota_fisik_status == 'HILANG' %}
+              <span class="chk-hilang" title="{{ row.nota_fisik_catatan or 'Nota fisik dinyatakan hilang' }}">HILANG</span>
+            {% else %}
+              <span class="chk-belum" title="Centang manual saat fisik diklip">&#9744;</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endif %}
+      {% else %}
+      <tr>
+        <td colspan="8" class="align-center">Tidak ada transaksi yang dipilih</td>
+      </tr>
+      {% endfor %}
+
+      <!-- BARIS TOTAL AKHIR (HANYA MENGHITUNG TRANSAKSI AKTIF, VOID = 0) -->
+      <tr class="rekap-total-row">
+        <td colspan="6" class="align-right">
+          TOTAL REKAP ({{ active_count }} Nota Sah{% if void_count > 0 %}, {{ void_count }} Nomor VOID{% endif %}) :
+        </td>
+        <td class="align-right" style="color: #0f172a; font-size: 8.5pt;">
+          Rp {{ total_aktif_sen|format_sen }}
+        </td>
+        <td class="align-center" style="font-size: 7pt; font-weight: 700; color: #1e3a8a;">
+          {{ ada_count }}/{{ active_count }} Ada
+          {% if hilang_count|default(0) > 0 %}
+            <div style="font-size: 6.5pt; color: #b91c1c; font-weight: 800;">{{ hilang_count }} Hilang</div>
+          {% endif %}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 4. SUMMARY TERBILANG -->
+  <div class="bottom-summary">
+    <div class="terbilang-box">
+      <strong>Terbilang:</strong> # {{ total_aktif_sen|terbilang_rupiah }} #
+    </div>
+    <div class="total-box">
+      <span style="font-size: 7.5pt; color: #475569; font-weight: 600;">Total Tagihan Sah: </span>
+      <span class="grand-total-val">Rp {{ total_aktif_sen|format_sen }}</span>
+    </div>
+  </div>
+
+  <!-- 5. LEMBAR PENGESAHAN PARAF 3 KOLOM -->
+  <div class="signatures-grid">
+    <div class="sig-col">
+      <div class="sig-role">Dibuat / Dicatat:</div>
+      <div class="sig-line">{{ generated_by or 'Staf Administrasi' }}</div>
+    </div>
+    <div class="sig-col">
+      <div class="sig-role">Verifikasi Fisik Nota:</div>
+      <div class="sig-line">( Pemeriksa / Arsip )</div>
+    </div>
+    <div class="sig-col">
+      <div class="sig-role">Disetujui / Kasir:</div>
+      <div class="sig-line">( Pimpinan / Kasir )</div>
+    </div>
+  </div>
+</body>
+</html>

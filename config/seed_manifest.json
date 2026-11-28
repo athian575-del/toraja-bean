@@ -1,0 +1,184 @@
+{
+  "_comment": "Source of truth untuk audit DML seed data. Setiap tabel mendefinisikan kunci unik yang wajib hadir. Digunakan oleh auditor.py, verifier.py, db_audit.py, dan DB_TEST.HTML. ATURAN (PROTOCOL.md section E): integrity baseline HANYA memuat static seed data; bootstrap placeholder (mis. users.'admin') DILARANG masuk baseline karena dimutasi/dihapus prosedur resmi (First-Run Wizard) \u2014 dibatalkan 2026-09-07.",
+  "tables": [
+    {
+      "table": "schema_version",
+      "check_column": "version",
+      "required_values": [
+        87
+      ],
+      "description": "Riwayat versi skema database. Nomor versi edisi terkini WAJIB hadir.",
+      "module": "SYS-01"
+    },
+    {
+      "table": "personnel_types",
+      "check_column": "kode",
+      "required_values": [
+        "TUKANG",
+        "KARYAWAN"
+      ],
+      "description": "Jenis personalia wajib untuk mapping akun kasbon.",
+      "module": "PAY-01"
+    },
+    {
+      "table": "users",
+      "check_column": "username",
+      "required_values": [],
+      "description": "[DIBATALKAN 2026-09-07] users.username='admin' adalah BOOTSTRAP PLACEHOLDER (transien) \u2014 sengaja dimutasi/dihapus First-Run Wizard. Dilarang jadi integrity baseline (PROTOCOL.md section E). Entry dipertahankan hanya sebagai penanda dokumenter; verifier/auditor membaca required_values=[] \u2192 tidak ada check DML.",
+      "module": "SYS-01",
+      "deprecated": true
+    },
+    {
+      "table": "cost_centers",
+      "check_column": "kode",
+      "required_values": [
+        "KANTOR"
+      ],
+      "description": "Cost center default kantor pusat wajib ada.",
+      "module": "OPS-01"
+    },
+    {
+      "table": "settings",
+      "check_column": "key",
+      "required_values": [
+        "company_name",
+        "fiscal_year",
+        "status_pkp",
+        "pkp_effective_date",
+        "ppn_rate",
+        "dasar_pengenaan_pph",
+        "dasar_pengenaan_bpjs",
+        "akun_ppn_masukan",
+        "akun_ppn_keluaran",
+        "akun_pph_dibayar_dimuka",
+        "akun_piutang",
+        "akun_hutang",
+        "akun_kas_kecil",
+        "akun_beban_pph21"
+      ],
+      "description": "Konfigurasi sistem utama wajib ada sebelum aplikasi beroperasi.",
+      "module": "SYS-01"
+    },
+    {
+      "table": "module_registry",
+      "check_column": "module_key",
+      "required_values": [
+        "bank",
+        "payroll",
+        "coa",
+        "kasbon",
+        "fixed_asset",
+        "journal",
+        "reports",
+        "admin",
+        "settings",
+        "purchase",
+        "rab"
+      ],
+      "description": "Registri modul aktif yang mengontrol akses dan routing.",
+      "module": "SYS-01"
+    },
+    {
+      "table": "tax_jenis",
+      "check_column": "kode",
+      "required_values": [
+        "PPN",
+        "PPH"
+      ],
+      "description": "Kategori jenis pajak wajib untuk modul pembelian dan penggajian.",
+      "module": "PUR-02"
+    },
+    {
+      "table": "tax_rates",
+      "check_column": "kode",
+      "required_values": [
+        "PPN",
+        "PPH21-VENDOR",
+        "BPJS_KES",
+        "BPJS_KES_ER",
+        "BPJS_TK_JKK_ER_1",
+        "BPJS_TK_JKK_ER_2",
+        "BPJS_TK_JKK_ER_3",
+        "BPJS_TK_JKK_ER_4",
+        "BPJS_TK_JKK_ER_5"
+      ],
+      "description": "Tarif komersial dan parameter BPJS minimum wajib tersedia sesuai domain pemakainya.",
+      "module": "PUR-02/PAY-01"
+    },
+    {
+      "table": "tax_ptkp",
+      "check_column": "kode",
+      "required_values": [
+        "TK/0",
+        "K/0",
+        "K/1",
+        "K/2",
+        "K/3"
+      ],
+      "description": "Batas PTKP wajib ada untuk kalkulasi PPh 21 karyawan.",
+      "module": "PAY-01"
+    },
+    {
+      "table": "tax_brackets",
+      "check_column": "label",
+      "required_values": [
+        "Lapis 1",
+        "Lapis 2",
+        "Lapis 3",
+        "Lapis 4",
+        "Lapis 5"
+      ],
+      "description": "Lapisan tarif progresif PPh 21 wajib lengkap 5 lapis.",
+      "module": "PAY-01"
+    },
+    {
+      "table": "rab_satuan",
+      "check_column": "kode",
+      "required_values": [
+        "m",
+        "m2",
+        "m3",
+        "kg",
+        "ton",
+        "bh",
+        "ls",
+        "OH",
+        "unit",
+        "set",
+        "ttk",
+        "btg",
+        "lbr",
+        "zak"
+      ],
+      "description": "Satuan pengukuran standar RAB wajib ada untuk penyusunan anggaran.",
+      "module": "RAB-01"
+    },
+    {
+      "table": "rab_fase_master",
+      "check_column": "kode",
+      "required_values": [
+        "PERSIAPAN",
+        "STRUKTUR",
+        "ARSITEKTUR",
+        "MEP",
+        "FINISHING",
+        "LAINNYA"
+      ],
+      "description": "Fase pekerjaan standar konstruksi wajib ada sebagai template RAB.",
+      "module": "RAB-01"
+    },
+    {
+      "table": "payment_methods",
+      "check_column": "kode",
+      "required_values": [
+        "CASH_BANK",
+        "KAS_KECIL",
+        "POTONG_DP",
+        "TRANSFER",
+        "TUNAI"
+      ],
+      "description": "Metode pembayaran wajib untuk pelunasan hutang vendor. POTONG_DP dan KAS_KECIL adalah internal settlement (is_non_cash=1) tanpa mutasi rekening bank/kas baru pada event payment-out.",
+      "module": "PUR-04"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "payment_methods": [
+    {
+      "kode": "CASH_BANK",
+      "label": "Kas / Bank",
+      "is_active": 1,
+      "akun_debet_default": "",
+      "akun_kredit_default": "",
+      "is_non_cash": 0
+    },
+    {
+      "kode": "POTONG_DP",
+      "label": "Potong Uang Muka",
+      "is_active": 1,
+      "akun_debet_default": "",
+      "akun_kredit_default": "",
+      "is_non_cash": 1
+    },
+    {
+      "kode": "KAS_KECIL",
+      "label": "Kas Kecil",
+      "is_active": 1,
+      "akun_debet_default": "",
+      "akun_kredit_default": "",
+      "is_non_cash": 1
+    },
+    {
+      "kode": "TRANSFER",
+      "label": "Transfer Bank",
+      "is_active": 1,
+      "akun_debet_default": "",
+      "akun_kredit_default": "",
+      "is_non_cash": 0
+    },
+    {
+      "kode": "TUNAI",
+      "label": "Tunai",
+      "is_active": 1,
+      "akun_debet_default": "",
+      "akun_kredit_default": "",
+      "is_non_cash": 0
+    },
+    {
+      "kode": "SETTLEMENT",
+      "label": "Settlement Non-Kas / Titipan Masuk",
+      "is_active": 1,
+      "akun_debet_default": "",
+      "akun_kredit_default": "",
+      "is_non_cash": 1
+    }
+  ]
+}

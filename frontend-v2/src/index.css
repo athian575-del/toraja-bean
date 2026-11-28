@@ -1,0 +1,396 @@
+@import "tailwindcss";
+
+@theme {
+  /* PERON BRAND IDENTITY SYSTEM */
+  --color-primary: #1F3D36;       /* PERON Green */
+  --color-primary-hover: #274B43;
+  --color-primary-active: #162D28;
+  
+  --color-accent: #B08A4A;        /* Ochre Focus */
+
+  --color-bg: #F3F0EA;            /* Warm Paper */
+  --color-bg-hover: #EEE8DF;
+  --color-bg-active: #E7E1D8;
+  
+  --color-card: #FFFFFF;          /* Surface */
+  --color-border: #D8D2C8;        /* Divider */
+  
+  --color-text: #1C1C1C;          /* Text Primary */
+  --color-muted: #6E6A63;         /* Text Secondary */
+  --color-disabled: #B9B4AC;
+
+  /* SEMANTIC COLORS */
+  --color-success: #2F6B4F;
+  --color-warning: #B88A2A;
+  --color-error: #8E3B3B;
+  --color-info: #3B5F8E;
+
+  /* LEGACY FANTASTIC 4 COLORS (DO NOT USE FOR NEW COMPONENTS) */
+  --color-navy: #0f172a;
+  --color-navy-2: #1e293b;
+  --color-navy-3: #334155;
+  --color-green: #10b981;
+  --color-green-2: #059669;
+  --color-green-dark: #065f46;
+  --color-green-light: #ecfdf5;
+  --color-blue: #0A4B9C;
+  --color-blue-2: #073875;
+  --color-blue-dark: #04244D;  
+  --color-blue-light: #eef4fc;
+  --color-red: #ea580c;
+  --color-red-2: #c2410c;
+  --color-red-dark: #7c2d12;
+  --color-red-light: #fff7ed;
+  --color-amber: #f59e0b;
+  --color-amber-2: #d97706;
+  --color-amber-dark: #92400e;
+  --color-amber-light: #fffbeb;
+  --color-hint: #94a3b8;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono-num: 'JetBrains Mono', 'Consolas', monospace;
+
+  /* IMPECCABLE SHADOWS */
+  --shadow-sm: 0px 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow: 0px 2px 8px rgba(0, 0, 0, 0.04), 0px 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0px 12px 24px rgba(0, 0, 0, 0.06), 0px 4px 8px rgba(0, 0, 0, 0.04);
+}
+
+:root {
+  --color-primary: #1F3D36;
+  --color-primary-hover: #274B43;
+  --color-primary-active: #162D28;
+  --color-accent: #B08A4A;
+  --color-bg: #F3F0EA;
+  --color-bg-hover: #EEE8DF;
+  --color-bg-active: #E7E1D8;
+  --color-card: #FFFFFF;
+  --color-border: #D8D2C8;
+  --color-text: #1C1C1C;
+  --color-muted: #6E6A63;
+  --color-disabled: #B9B4AC;
+
+  /* SIDEBAR SEMANTICS (DEFAULT: PERON IDENTITY) */
+  --color-sidebar-bg: var(--color-bg);
+  --color-sidebar-text: var(--color-muted);
+  --color-sidebar-text-hover: var(--color-text);
+  --color-sidebar-active-bg: var(--color-bg-active);
+  --color-sidebar-active-text: var(--color-primary);
+  --color-sidebar-border: var(--color-border);
+
+  /* LEGACY ALIASES */
+  --blue:  var(--color-blue);
+  --green: var(--color-green);
+  --red:   var(--color-red);
+  --amber: var(--color-amber);
+  --text-muted: var(--color-muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #7FA89C;
+    --color-primary-hover: #98BDB2; /* Slightly lighter for hover in dark mode */
+    --color-primary-active: #668F83;
+    --color-bg: #121414;
+    --color-bg-hover: #1E2221;
+    --color-bg-active: #252A29;
+    --color-card: #1A1D1C;
+    --color-border: #2A2F2D;
+    --color-text: #E7E4DD;
+    --color-muted: #9CA3AF;
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Smooth micro-animations for interactive elements */
+  button, a, input, select, tr, .card-hover {
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  /* Clean input focus rings using PERON green */
+  input:focus, select:focus {
+    box-shadow: 0 0 0 2px var(--color-card), 0 0 0 4px var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+  }
+  
+  /* Make table rows pop very slightly on hover */
+  tbody tr:hover {
+    background-color: var(--color-bg-hover);
+  }
+}
+
+@layer utilities {
+  .fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   COMPATIBILITY ALIASES — [COLOR-CONSISTENCY FIX 2026-09-07]
+   25 nama variabel dipakai di 34 file JSX tetapi tidak pernah terdefinisi,
+   membuat warna jatuh ke default browser (hitam/transparan) dan tidak ikut
+   tema. Alias di bawah memetakan SEMUA nama legacy ke token resmi PERON di
+   atas — nilai palet dasar TIDAK diubah. Jangan tambah nama baru di sini;
+   gunakan token --color-* langsung di komponen.
+   ════════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Teks: semua varian nama → token teks resmi */
+  --text-muted: var(--color-muted);
+  --text-main: var(--color-text);
+  --text: var(--color-text);
+  --text-color: var(--color-text);
+  --color-fg: var(--color-text);
+  --color-foreground: var(--color-text);
+  --color-ink: var(--color-text);
+
+  /* Border */
+  --border: var(--color-border);
+  --border-color: var(--color-border);
+  --color-border-light: color-mix(in srgb, var(--color-border) 55%, transparent);
+
+  /* Permukaan & latar */
+  --bg-color: var(--color-bg);
+  --bg-body: var(--color-bg);
+  --bg-hover: var(--color-bg-hover);
+  --bg-surface: var(--color-card);
+  --surface: var(--color-card);
+  --color-bg-alt: var(--color-bg-hover);
+  --color-bg-secondary: var(--color-bg-hover);
+
+  /* Primer + varian terang/gelap (diturunkan dari token, bukan warna baru) */
+  --primary: var(--color-primary);
+  --primary-light: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  --color-primary-light: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  --color-primary-dark: var(--color-primary-active);
+
+  /* Aksen salah nama → ditarik ke palet brand (kurangi jumlah warna) */
+  --color-orange-dark: var(--color-accent);
+  --purple: var(--color-accent);
+  --yellow: var(--color-warning);
+  --red-light: var(--color-red-light);
+}
+
+.input-field {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  background-color: var(--color-card);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-field:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary-light);
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   WYSIWYG PRINT ISOLATION: SLIP KLIP NOTA FISIK (A5 LANDSCAPE)
+   Mencegah cetakan "printscreen" / modal background.
+   Hanya lembar nota #printable-slip-sheet yang dicetak secara bersih dan presisi.
+   ════════════════════════════════════════════════════════════════════════════ */
+@media print {
+  body.slip-klip-printing-active {
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+  }
+
+  body.slip-klip-printing-active * {
+    visibility: hidden !important;
+  }
+
+  body.slip-klip-printing-active #printable-slip-sheet,
+  body.slip-klip-printing-active #printable-slip-sheet * {
+    visibility: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.slip-klip-printing-active #printable-slip-sheet {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 0 0 22mm !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  body.slip-klip-printing-active .clip-margin-guide,
+  body.slip-klip-printing-active .no-print,
+  body.slip-klip-printing-active .print-hidden {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  @page {
+    size: A5 landscape;
+    margin: 6mm 8mm 6mm 6mm;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   WYSIWYG PRINT ISOLATION: FAKTUR PENJUALAN KOMERSIAL (A4 PORTRAIT)
+   ════════════════════════════════════════════════════════════════════════════ */
+@media print {
+  body.commercial-invoice-printing-active {
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+  }
+
+  body.commercial-invoice-printing-active * {
+    visibility: hidden !important;
+  }
+
+  body.commercial-invoice-printing-active #printable-invoice-sheet,
+  body.commercial-invoice-printing-active #printable-invoice-sheet * {
+    visibility: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.commercial-invoice-printing-active #printable-invoice-sheet {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  body.commercial-invoice-printing-active .no-print,
+  body.commercial-invoice-printing-active .print-hidden {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   WYSIWYG PRINT ISOLATION: KWITANSI PENERIMAAN / OFFICIAL RECEIPT (A5 LANDSCAPE)
+   ════════════════════════════════════════════════════════════════════════════ */
+@media print {
+  body.sales-receipt-printing-active {
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+  }
+
+  body.sales-receipt-printing-active * {
+    visibility: hidden !important;
+  }
+
+  body.sales-receipt-printing-active #printable-receipt-sheet,
+  body.sales-receipt-printing-active #printable-receipt-sheet * {
+    visibility: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.sales-receipt-printing-active #printable-receipt-sheet {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  body.sales-receipt-printing-active .no-print,
+  body.sales-receipt-printing-active .print-hidden {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   WYSIWYG PRINT ISOLATION: BUKTI PENGELUARAN / DISBURSEMENT / VOUCHER (A5 LANDSCAPE)
+   ════════════════════════════════════════════════════════════════════════════ */
+@media print {
+  body.purchase-disbursement-printing-active,
+  body.purchase-voucher-printing-active {
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+  }
+
+  body.purchase-disbursement-printing-active *,
+  body.purchase-voucher-printing-active * {
+    visibility: hidden !important;
+  }
+
+  body.purchase-disbursement-printing-active #printable-disbursement-sheet,
+  body.purchase-disbursement-printing-active #printable-disbursement-sheet *,
+  body.purchase-voucher-printing-active #printable-voucher-sheet,
+  body.purchase-voucher-printing-active #printable-voucher-sheet * {
+    visibility: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.purchase-disbursement-printing-active #printable-disbursement-sheet,
+  body.purchase-voucher-printing-active #printable-voucher-sheet {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  body.purchase-disbursement-printing-active .no-print,
+  body.purchase-voucher-printing-active .no-print,
+  body.purchase-disbursement-printing-active .print-hidden,
+  body.purchase-voucher-printing-active .print-hidden {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+}
+
+@media screen {
+  .print-only {
+    display: none !important;
+  }
+}
+
+
+

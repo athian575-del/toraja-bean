@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "profit_loss": {
+    "default_by_normal_balance": {
+      "D": "beban_operasional",
+      "K": "pendapatan"
+    },
+    "category_sections": {
+      "4": "pendapatan",
+      "5": "hpp",
+      "6": "beban_operasional",
+      "7": "pendapatan_lain",
+      "8": "beban_lain",
+      "REV.O": "pendapatan",
+      "REV.N": "pendapatan_lain",
+      "HPP.O": "hpp",
+      "EXP.O": "beban_operasional",
+      "EXP.N": "beban_lain"
+    }
+  },
+  "balance_sheet": {
+    "default_by_normal_balance": {
+      "D": "aset_lancar",
+      "K": "liabilitas_jangka_pendek"
+    },
+    "category_sections": {
+      "1": "aset_lancar",
+      "2": "liabilitas_jangka_pendek",
+      "3": "ekuitas_modal",
+      "AST.L": "aset_lancar",
+      "AST.T": "aset_tetap",
+      "LIA.P": "liabilitas_jangka_pendek",
+      "LIA.M": "liabilitas_jangka_panjang",
+      "MOD.S": "ekuitas_modal"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ceplok-github",
+  "displayName": "GitHub (Workspace)",
+  "description": "Local GitHub MCP server scoped to this workspace. Uses GITHUB_PERSONAL_ACCESS_TOKEN from OS environment.",
+  "version": "1.0.0"
+}

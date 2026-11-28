@@ -1,0 +1,9 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "nama": "Administrator",
+      "role": "admin"
+    }
+  ]
+}

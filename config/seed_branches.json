@@ -1,0 +1,11 @@
+{
+    "branches": [
+        {
+            "branch_id": 0,
+            "kode": "00000",
+            "nama": "SYSTEM_ROOT",
+            "is_active": 0,
+            "keterangan": "Posisi Belum Ditentukan"
+        }
+    ]
+}

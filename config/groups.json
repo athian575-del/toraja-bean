@@ -1,0 +1,152 @@
+{
+  "_meta": {
+    "version": "2.1.0",
+    "last_updated": "2026-11-01",
+    "description": "Definisi kelompok (group) sidebar sesuai Contextual Domain Grouping (PSAK & Industry ERP)."
+  },
+  "groups": [
+    {
+      "id": "utama",
+      "order": 10,
+      "label": "Utama",
+      "icon": null,
+      "description": "Dashboard utama aplikasi.",
+      "status": "active",
+      "frontend_icon": null,
+      "toggleable": false,
+      "default_open": true
+    },
+    {
+      "id": "perbankan",
+      "order": 20,
+      "label": "Perbankan & Kas",
+      "icon": "credit-card",
+      "description": "Operasi rekening bank, kas, mutasi, rekonsiliasi, dan kas kecil.",
+      "status": "active",
+      "frontend_icon": "💳",
+      "toggleable": true,
+      "default_open": true
+    },
+    {
+      "id": "pembelian",
+      "order": 30,
+      "label": "Pembelian & Hutang",
+      "icon": "shopping-bag",
+      "description": "Pengadaan, purchase order, faktur pembelian, kartu hutang, dan pembayaran vendor.",
+      "status": "active",
+      "frontend_icon": "🛍",
+      "toggleable": true,
+      "default_open": false
+    },
+    {
+      "id": "penjualan",
+      "order": 40,
+      "label": "Penjualan & Piutang",
+      "icon": "tag",
+      "description": "Faktur penjualan, uang muka pelanggan, kartu piutang, termin kontraktor, dan kasir POS.",
+      "status": "active",
+      "frontend_icon": "🏷",
+      "toggleable": true,
+      "default_open": false
+    },
+    {
+      "id": "inventory",
+      "order": 50,
+      "label": "Inventori & Logistik",
+      "icon": "package",
+      "description": "Master barang, lokasi gudang, mutasi persediaan, dan stock opname.",
+      "status": "active",
+      "frontend_icon": "📦",
+      "toggleable": true,
+      "default_open": false
+    },
+    {
+      "id": "rab",
+      "order": 60,
+      "label": "Konstruksi & RAB",
+      "icon": "tool",
+      "description": "Estimasi RAB, penyerapan kas proyek, dan analisa biaya konstruksi.",
+      "status": "active",
+      "frontend_icon": "🛠",
+      "toggleable": true,
+      "default_open": false
+    },
+    {
+      "id": "sdm",
+      "order": 70,
+      "label": "SDM & Penggajian",
+      "icon": "users",
+      "description": "Personalia, tukang, mandor, penggajian, kasbon, beban upah, dan PPh 21.",
+      "status": "active",
+      "frontend_icon": "👥",
+      "toggleable": true,
+      "default_open": false
+    },
+    {
+      "id": "aset",
+      "order": 75,
+      "label": "Aset Tetap",
+      "icon": "box",
+      "description": "Master aset tetap, kategori, dan penyusutan aset.",
+      "status": "active",
+      "frontend_icon": "🏢",
+      "toggleable": true,
+      "default_open": false
+    },
+    {
+      "id": "keuangan",
+      "order": 80,
+      "label": "Keuangan & Akuntansi",
+      "icon": "trending-up",
+      "description": "Bagan Akun (COA), Jurnal Umum, Laporan Keuangan Neraca/Laba Rugi/Arus Kas, dan Tutup Buku.",
+      "status": "active",
+      "frontend_icon": "📈",
+      "toggleable": true,
+      "default_open": false
+    },
+    {
+      "id": "pengaturan",
+      "order": 90,
+      "label": "Pengaturan",
+      "icon": "settings",
+      "description": "Konfigurasi sistem, cabang, pengguna & hak akses, serta dasar perpajakan.",
+      "status": "active",
+      "frontend_icon": "⚙️",
+      "toggleable": true,
+      "default_open": false
+    },
+    {
+      "id": "alat",
+      "order": 100,
+      "label": "Alat Data",
+      "icon": "tool",
+      "description": "Import/export data, utilitas database, audit skema, dan backup.",
+      "status": "active",
+      "frontend_icon": "🔧",
+      "toggleable": true,
+      "default_open": false
+    },
+    {
+      "id": "laporan",
+      "order": 900,
+      "label": "Laporan (Deprecated)",
+      "icon": "bar-chart-2",
+      "description": "Deprecated - seluruh laporan telah dipindahkan ke domain fungsional masing-masing.",
+      "status": "deprecated",
+      "frontend_icon": null,
+      "toggleable": true,
+      "default_open": false
+    },
+    {
+      "id": "master",
+      "order": 910,
+      "label": "Master Data (Deprecated)",
+      "icon": "database",
+      "description": "Deprecated - seluruh master data telah dipindahkan ke domain fungsional masing-masing.",
+      "status": "deprecated",
+      "frontend_icon": null,
+      "toggleable": true,
+      "default_open": false
+    }
+  ]
+}

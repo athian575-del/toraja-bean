@@ -1,0 +1,274 @@
+AGENT RULE: Read this file first. Open ONLY the file this index points to.
+Do not list directories. Do not open additional files unless user asks.
+If keyword not found here: ask user. Do not guess. Do not scan.
+
+# ══════════════════════════════════════════════════════════════════════════════════════
+#  LOCKED AGREEMENT - FINALIZATION (Single Foundation)
+# ══════════════════════════════════════════════════════════════════════════════════════
+#  - Current Workspace Role: Production Preparation & Debug Lab
+#  - Single Foundation Schema Rule: migrations/runner.py adalah SUMBER KEBENARAN TERTINGGI (full blueprint, CREATE only). No ALTER TABLE/patching allowed.
+#  - Scope Limit: ZERO new modules or patching. Strictly logic bugfixes & UI/UX polish.
+# ══════════════════════════════════════════════════════════════════════════════════════
+# ══════════════════════════════════════════════════════════════════════════════════════
+#  DOKTRIN UPDATE DOKUMENTASI (UPDATE ROUTING MATRIX)
+#  Jika ada instruksi "Update Dokumentasi", ikuti jalur absolut ini:
+#  - Perubahan Tabel/Kolom/Tipe Data      -> MASTER_MAP_DB.md & CHANGELOG.md
+#  - Perubahan/Penambahan Endpoint API    -> MASTER_MAP_MODULES.md & CHANGELOG.md
+#  - Perubahan Alur/Logika Bisnis Uang    -> MASTER_MAP_FLOW.md & CHANGELOG.md
+#  - Perubahan Aturan Validasi/Konvensi   -> PROTOCOL.md & CHANGELOG.md
+#  - Panduan Penggunaan / SOP Baru        -> folder PANDUAN/ & SOP_*.md
+#  - PERUBAHAN BESAR/ARSITEKTUR           -> COFFEECO_MASTER_REF.md (Update "inti/summary" saja)
+#
+#  !!! PENTING (TRACKING TUGAS & BUG FIX):
+#  Untuk melihat daftar tugas perbaikan, bug fix, atau pembangunan modul yang 
+#  SEDANG BERJALAN (Belum Selesai) maupun Riwayat Penyelesaian, WAJIB baca:
+#  ---> TASKJOB/00_ACTIVE_TASKS_INDEX.md
+#  DILARANG menebak. Gunakan matriks ini sebagai "insting" perutean (routing).
+# ══════════════════════════════════════════════════════════════════════════════════════
+#  DOKTRIN ENKAPSULASI DOMAIN ERP (CONTEXTUAL GROUPING MANDATE)
+#  - Standar Arsitektur: 10 Domain Fungsional Terpadu (Master, Transaksi, Laporan).
+#  - Anti-Dump Centralized Reports: Laporan operasional & analitik MELEKAT pada domain
+#    masing-masing (Laporan SDM di PAY, Laporan Hutang di PUR, Laporan Piutang di SAL,
+#    Laporan Proyek di RAB, Laporan Kas Kecil di BNK, Laporan Stok di INV).
+#  - Domain FIN mengampu Laporan Keuangan Pokok GL/PSAK (TB, PL, BS, CF, BB).
+# ══════════════════════════════════════════════════════════════════════════════════════
+
+MASTER_INDEX — Quick Lookup
+Last updated: 2026-11-12 (1:1 Complete Menu & Navigation Alignment)
+
+KEYWORD/TERM (Indonesian/English)                                → FILE
+-------------------------------------------------------------------------------------
+panduan pemakai, manual, SOP, pedoman, bantuan (FIN-07)              → PANDUAN/
+roadmap, rencana, future dev, masa depan, pengembangan                → FUTURE_DEV.md
+database, tabel, kolom, schema, DB, storage                           → docs/MASTER_MAP_DB.md
+uang integer (M-004), sen, money, currency, amount                    → docs/MASTER_MAP_DB.md
+akun, COA, chart of accounts, master COA (OPS-04), setup (OPS-05)     → docs/MASTER_MAP_DB.md
+jurnal umum (FIN-02), jurnal balans, zero-sum, balance                → docs/MASTER_MAP_FLOW.md
+flow, alur, bisnis, proses, business logic                            → docs/MASTER_MAP_FLOW.md
+aturan, rules, forbidden, larangan, constraint                        → docs/PROTOCOL.md
+persetujuan, eksekusi, approval, execution, protocol                  → docs/PROTOCOL.md
+endpoint, route, API, request, response, method                       → docs/MASTER_MAP_MODULES.md
+pipa uang, konversi, money pipeline, decimal, conversion              → docs/KONTRAK_API_v2.md
+pajak, rekap pajak (REP-07), dasar pajak (TAX-01), PPh 23, withholding → docs/archive/SPEC_BUGFIX_PPH23_WITHHOLDING_developer.md
+pajak pondasi, tax schema, tax rates, PPN                             → docs/archive/TAX_FOUNDATION_IMPLEMENTATION.md
+tutup buku & periode (FIN-09), annual closing, end year, final        → docs/archive/SPEC_CLOSING_ANNUAL.md
+saldo awal & koreksi (FIN-04), opening balance, cut-off               → docs/MASTER_MAP_FLOW.md
+riwayat & audit trail (FIN-03), log, changelog, history               → docs/CHANGELOG.md
+mutasi bank (BNK-02 / BNK-03), staging, import mutasi, statement      → docs/CHANGELOG.md
+rekening bank (BNK-01), kas masuk (BNK-04), kas keluar (BNK-05)       → docs/MASTER_MAP_FLOW.md
+rekonsiliasi bank (BNK-07), unmatch, bank recon                       → docs/MASTER_MAP_FLOW.md
+identitas mitra (OPS-01 / OPS-07), customer, vendor, subledger        → docs/MASTER_MAP_DB.md
+inventori, stok gudang, master barang (INV-01..05 / M-146)            → docs/MASTER_MAP_DB.md
+kas kecil & uang muka belanja (BNK-06 / BNK-08), petty cash          → docs/MASTER_MAP_FLOW.md
+pembelian, PO (PUR-05), faktur (PUR-02), pelunasan (PUR-04)           → docs/MASTER_MAP_FLOW.md
+kartu hutang vendor (REP-06), pengadaan & mutasi stok (REP-12)        → docs/MASTER_MAP_FLOW.md
+penjualan, faktur (OPS-02), penerimaan (SAL-03), termin (SAL-04)      → docs/MASTER_MAP_FLOW.md
+fleksibilitas item, barang retail konstruksi, memo domain              → docs/MEMO_FLEKSIBILITAS_PENJUALAN_ITEM_DAN_PROYEK.md
+uang muka pelanggan (SAL-DP), POS kasir langsung (SAL-05)             → docs/MASTER_MAP_FLOW.md
+kartu piutang (REP-05), laporan posisi uang muka DP (REP-10)          → docs/MASTER_MAP_FLOW.md
+gaji, upah lapangan, payroll, kasbon, pajak PPh 21 (PAY-01..17)       → docs/MASTER_MAP_FLOW.md
+aset tetap, inventaris, depresiasi, kategori (AST-01 / AST-02)        → docs/MASTER_MAP_DB.md
+laporan keuangan GL (REP-01 TB, REP-02 PL, REP-03 BS, REP-04 BB)     → docs/MASTER_MAP_MODULES.md
+laporan arus kas PSAK (REP-CF), kas masuk keluar periode              → docs/MASTER_MAP_FLOW.md
+dashboard eksekutif, KPI sistem (MAIN-01 / M-501)                     → frontend-v2/src/pages/DashboardPage.jsx
+pengaturan sistem (FIN-08), pengaturan tema (SYS-04)                  → docs/MASTER_MAP_MODULES.md
+cabang & multi-lokasi (SYS-03), branch management                     → docs/SOP_MULTI_BRANCH_OFFLINE.md
+admin tools darurat, recovery (SYS-02 / superadmin)                   → tools/superadmin.py
+import export data (FIN-05), audit skema (SYS-05), struktur DB (FIN-06) → docs/AUDIT_EXPORT_IMPORT.md
+backup database (SYS-01), arsip basis data                            → routes/misc_api.py (/api/backup)
+side menu, navigasi, sidebar, menu tree, frontend-v2 layout           → frontend-v2/src/data/sidebar.json
+menu modules, permissions, role visibilitas menu                      → frontend-v2/src/data/menuModules.js
+definisi kelompok grup menu, urutan, icon (groups kanonikal)          → config/groups.json
+registry modul kanonikal, routes, permissions, action_type            → config/module-registry.json
+sinkronisasi menu sidebar, verifikasi integritas kontrak              → tools/sync_sidebar.py
+antrian, task, progress, todo, update perbaikan, bug fix              → TASKJOB/00_ACTIVE_TASKS_INDEX.md
+SOP, manual book, offline, cabang, sinkronisasi                       → docs/SOP_MULTI_BRANCH_OFFLINE.md
+audit ekspor impor, export, import, integrasi data                    → docs/AUDIT_EXPORT_IMPORT.md
+awampedia, glosarium, panduan awam, dokumen sistem                   → PANDUAN/USER_GUIDE/ & docs/
+rab konstruksi, estimasi RAB (RAB-01), budgeting                      → docs/archive/SPEC_RAB_KONSTRUKSI.md
+pemantauan kas proyek (REP-11), cockpit laba proyek eksekutif (REP-13) → docs/MASTER_MAP_MODULES.md
+lisensi, dekripsi master, perlindungan data offline                   → docs/MODUL_LISENSI_DAN_DEKRIPSI.md
+superadmin, recovery, reset password, unlock user, CLI darurat        → tools/superadmin.py
+log detail, telemetry, CLIENT-ERR, client error, aturan log           → docs/ACTIVE_SCOPE_LOG_DETAIL.md
+magic word, update log dan dokumen terkait                            → tools/sync_docs.py
+referensi master, standar penulisan, mapping kode                     → docs/COFFEECO_MASTER_REF.md
+distribusi numbering, format penomoran, standar nomor                 → docs/BRIEF_DISTRIBUSI_NUMBERING.md
+tugas, roadmap terperinci, spesifikasi rencana                        → docs/MAPPING_TASK.md
+offline brief, arsitektur offline, perencanaan sync                   → docs/archive/AUDIT_OFFLINE_BRIEF.md (dan turunannya)
+-------------------------------------------------------------------------------------
+
+-------------------------------------------------------------------------------------
+### REGISTRY SUPPLEMENTARY (AUDIT-1/AUDIT-2)
+
+MODULE INVENTORY REGISTRY
+[SYS BLOCK - 31 Modules]
+M-001 | main.py | SYS
+M-002 | core/db_adapter.py | SYS
+M-003 | core/auth.py | SYS
+M-004 | core/money.py | SYS
+M-005 | routes/__init__.py | SYS
+M-006 | routes/settings_api.py | SYS
+M-007 | core/numbering.py | SYS
+M-008 | core/settings.py | SYS
+M-009 | validation_engine/__init__.py | SYS
+M-010 | validation_engine/errors.py | SYS
+M-011 | validation_engine/rules.py | SYS
+M-012 | core/models.py | SYS
+M-013 | routes/misc_api.py | SYS
+M-014 | routes/admin_routes.py | SYS
+M-015 | core/utils/excel_helper.py | SYS
+M-016 | core/audit_links.py | SYS
+M-017 | core/database/__init__.py | SYS
+M-018 | core/database/app_paths.py | SYS
+M-019 | core/database/browser.py | SYS
+M-020 | core/database/data_paths.py | SYS
+M-021 | core/database/db_config.py | SYS
+M-022 | core/database/db_resolver.py | SYS
+M-023 | core/__init__.py | SYS
+M-024 | core/auditor.py | SYS
+M-025 | core/database/verifier.py | SYS
+M-026 | core/version.py | SYS
+M-027 | core/tax_helper.py | SYS
+M-028 | core/enums.py | SYS
+M-029 | core/utils/__init__.py | SYS
+M-030 | routes/branches_api.py | SYS
+M-031 | core/idempotency.py | SYS
+
+[FIN BLOCK - 7 Modules]
+M-100 | core/journal_service.py | FIN
+M-101 | routes/coa_api.py | FIN
+M-102 | core/coa_parser.py | FIN
+M-103 | routes/journal_api.py | FIN
+M-104 | routes/transactions_api.py | FIN
+M-105 | routes/saldo_awal_api.py | FIN
+M-106 | routes/period_routes.py | FIN
+
+
+[PAY BLOCK - 26 Modules]
+M-150 | payroll/routes/payroll_api_router.py | PAY
+M-151 | payroll/services/report_service.py | PAY
+M-152 | payroll/services/gaji_mingguan_service.py | PAY
+M-153 | payroll/services/kasbon_service.py | PAY
+M-154 | payroll/services/gaji_service.py | PAY
+M-155 | payroll/services/upah_service.py | PAY
+M-156 | payroll/repositories/report_repo.py | PAY
+M-157 | payroll/repositories/gaji_mingguan_repo.py | PAY
+M-158 | payroll/repositories/kasbon_repo.py | PAY
+M-159 | payroll/repositories/gaji_repo.py | PAY
+M-160 | payroll/repositories/upah_repo.py | PAY
+M-161 | payroll/utils/response_helpers.py | PAY
+M-162 | payroll/core/kasbon_fifo.py | PAY
+M-163 | payroll/core/tax_calculator.py | PAY
+M-164 | payroll/core/payroll_calculator.py | PAY
+M-165 | payroll/services/employee_service.py | PAY
+M-166 | payroll/repositories/employee_repo.py | PAY
+M-167 | payroll/core/validation.py | PAY
+M-168 | payroll/services/member_service.py | PAY
+M-169 | payroll/services/group_service.py | PAY
+M-170 | payroll/services/worker_service.py | PAY
+M-171 | payroll/repositories/member_repo.py | PAY
+M-172 | payroll/repositories/worker_repo.py | PAY
+M-173 | payroll/repositories/group_repo.py | PAY
+M-174 | routes/field_api.py | PAY (Upah Lapangan & Mandor)
+M-175 | routes/payroll_tax_report_api.py | PAY (Laporan Pajak PPh 21 PAY-17)
+
+[BNK BLOCK - 13 Modules]
+
+M-201 | core/parsers/bank_parser.py | BNK
+M-202 | routes/petty_cash_api.py | BNK (Kas Kecil / Uang Muka Belanja BNK-06)
+M-203 | routes/bank_account_api.py | BNK (Master Rekening Bank BNK-01)
+
+M-205 | banking/routes/bank_api_router.py | BNK
+M-206 | banking/models.py | BNK
+M-207 | banking/repositories/account_repo.py | BNK
+M-208 | banking/repositories/statement_repo.py | BNK
+M-209 | banking/services/import_service.py | BNK (Import Mutasi Bank BNK-02)
+M-210 | banking/services/statement_service.py | BNK (Review Staging BNK-03)
+M-211 | banking/services/posting_service.py | BNK
+M-212 | banking/__init__.py | BNK
+
+
+M-215 | core/reconciliation_service.py | BNK (Rekonsiliasi Bank BNK-07)
+M-216 | frontend-v2/src/pages/BankReconciliationPage.jsx | BNK (Ex-views/bank_reconciliation.html)
+
+[OPS BLOCK - 4 Modules]
+M-250 | routes/fixed_asset_api.py | OPS (Aset Tetap AST-01/AST-02)
+M-251 | routes/import_routes.py | OPS
+M-252 | routes/partner_api.py | OPS (Mitra Klien & Vendor OPS-01/OPS-07)
+M-253 | routes/project_api.py | OPS (Proyek Konstruksi OPS-01)
+
+
+
+[PUR BLOCK - 4 Modules]
+M-300 | routes/purchase_api.py | PUR (Faktur Pembelian PUR-02 & Pelunasan PUR-04)
+M-301 | routes/purchase_order_api.py | PUR (Purchase Orders PUR-05)
+M-302 | routes/purchase_report_api.py | PUR (Laporan Pembelian)
+M-303 | routes/tax_api.py | PUR (Fiskal & Pajak Pembelian)
+
+[SAL BLOCK - 4 Modules]
+M-350 | routes/sales_api.py | SAL (Penjualan OPS-02 & Penerimaan Penjualan SAL-03)
+M-351 | routes/contractor_billing_api.py | SAL (Kwitansi & Termin Proyek SAL-04)
+M-352 | routes/customer_dp_api.py | SAL (Uang Muka Pelanggan SAL-DP)
+M-353 | routes/direct_sales_api.py | SAL (Penjualan Kas / POS Langsung SAL-05)
+
+[INV BLOCK - 1 Modules]
+M-146 | routes/inventory_api.py | INV (Runtime Key: M-146 / Ref: M-400)
+
+[RAB BLOCK - 4 Modules]
+M-450 | rab/models.py | RAB
+M-451 | rab/repositories.py | RAB
+M-452 | rab/services.py | RAB
+M-453 | rab/routes.py | RAB
+
+[REP BLOCK - 8 Modules (Contextual Reporting Engine)]
+M-500 | routes/reports_api.py | REP (Context: FIN - Laporan Keuangan Pokok GL)
+M-501 | routes/dashboard_api.py | REP (Context: SYS - Executive KPI & System Dashboard)
+M-502 | gl_engine/reports.py | REP
+M-503 | gl_engine/__init__.py | REP
+M-504 | routes/arus_kas_api.py | REP (Context: FIN - Laporan Arus Kas PSAK REP-CF)
+M-505 | routes/executive_project_cash_api.py | REP (Context: RAB - Cockpit Laba Kas Proyek REP-13)
+M-506 | routes/project_cash_absorption_api.py | REP (Context: RAB - Pemantauan Kas Proyek REP-11)
+M-507 | routes/material_procurement_report_api.py | REP (Context: PUR/INV - Pengadaan & Mutasi Stok REP-12)
+
+[MIG BLOCK - 3 Modules]
+M-550 | migrations/runner.py | MIG
+M-551 | migrations/__init__.py | MIG
+M-552 | config/seed_branches.json | MIG
+
+[TOL BLOCK - 12 Modules]
+M-600 | routes/misc_api.py | SYS (Context: SYS-01 Backup Database & Snapshot)
+M-601 | tools/inspect_db.py | TOL
+M-602 | tools/inspect_version.py | TOL
+M-603 | tools/simulasi_bisnis.py | TOL
+M-604 | tools/coa_setup_append.js | TOL
+M-605 | tools/sync_docs.py | TOL
+M-606 | tools/db_audit.py | TOL
+M-607 | tools/merge_engine.py | TOL
+M-608 | tools/static_audit_traversal.py | TOL
+M-609 | tools/git_autosnapshot.ps1 | TOL
+M-610 | tools/test_t008.py | TOL
+M-611 | tools/sync_sidebar.py | TOL (Sinkronisasi Kontrak & Sidebar Navigasi)
+
+[FE BLOCK - 6 Modules]
+FE-001 | frontend-v2/src/App.jsx | FE
+FE-002 | frontend-v2/src/layouts/Sidebar.jsx | FE
+FE-003 | frontend-v2/src/data/sidebar.json | FE
+FE-004 | frontend-v2/src/data/menuModules.js | FE
+FE-005 | config/groups.json | FE (Definisi Kelompok & Urutan Menu Kanonikal)
+FE-006 | config/module-registry.json | FE (Registry Navigasi & Izin Modul Kanonikal)
+
+DOMAIN CODE REGISTRY
+AST | AST | Aset Tetap, Kategori Aset, Nilai Buku & Akumulasi Penyusutan.
+BNK | BNK | Perbankan, Mutasi Bank, Staging, Rekonsiliasi, Kas Kecil (Petty Cash).
+FE  | FE  | Frontend V2 (React/Vite) Antarmuka, Router, Navigasi Side Menu & Desain.
+FIN | FIN | Akuntansi Utama, COA, Saldo Awal, Jurnal Umum, Tutup Buku, Laporan Keuangan Pokok (PSAK).
+INV | INV | Modul Inventori, Kategori Barang, Mutasi, Moving Weighted Average (PSAK 14) & Stock Opname.
+MIG | MIG | Database Migrations & Seeding
+OPS | OPS | Master Data Terpadu (Pelanggan, Vendor, Proyek Konstruksi).
+PAY | PAY | SDM & Penggajian (Personalia, Upah Lapangan, Gaji Bulanan/Mingguan, Kasbon, Laporan PPh 21).
+PUR | PUR | Pembelian, Purchase Orders (PO), Hutang Dagang (AP), Laporan Pengadaan.
+RAB | RAB | Konstruksi & Proyek (Perencanaan Anggaran Biaya, Kwitansi Termin, Laba Kas Proyek Eksekutif).
+REP | REP | Engine Generator Laporan & Laporan Lintas Fungsi.
+SAL | SAL | Penjualan, Faktur Penjualan, Piutang (AR), Uang Muka (DP), Penjualan Kas / POS.
+SYS | SYS | FastAPI App Entry Point & Middleware
+TOL | TOL | Database Init Utility

@@ -1,0 +1,57 @@
+# .graphifyignore - jangan pernah scan apapun yang berhubungan dengan API key/secrets
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*credential*
+*api_key*
+*apikey*
+config/secrets/
+**/secrets/
+token.json
+client_secret*.json
+service-account*.json
+.agents/
+
+# Sisaan perbaikan / backup lama
+# backup duplikat
+* - Copy*
+* - copy*
+# scratch & temp
+scratch/
+scratch_*
+_scratch*
+temp_*
+tmp_*
+# script helper sekali-pakai di root
+/_*.py
+/append_*.py
+/list_coas.py
+/modify_test.py
+/summarize_detect.py
+/test_*.py
+/test_*.db
+# output & log sisaan
+out_*.txt
+sales_api_*.txt
+server_err.log
+*.log
+nuitka-crash-report.xml
+DB_TEST.HTML
+Build_Output/
+_wp00_logs/
+_wp01_logs/
+__pycache__/
+.pytest_cache/
+.pytest-*
+.pytest_tmp_*
+
+# Laporan audit / sign-off / rencana perbaikan lama
+docs/sign_offs/
+docs/audit/
+/audit_report.md
+/audit_report.txt
+/audit_summary.md
+/accountability_audit_report.md
+/tools/2026*

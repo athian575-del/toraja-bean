@@ -1,0 +1,14 @@
+{
+  "personnel_types": [
+    {
+      "kode": "TUKANG",
+      "label": "Pekerja Lapangan",
+      "settings_key_kasbon": "akun_kasbon_tk"
+    },
+    {
+      "kode": "KARYAWAN",
+      "label": "Karyawan Tetap",
+      "settings_key_kasbon": "akun_kasbon_employee"
+    }
+  ]
+}

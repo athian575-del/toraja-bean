@@ -1,0 +1,39 @@
+{
+  "theme": {
+    "--color-bg": "#F9F8F6",
+    "--color-card": "#ffffff",
+    "--color-border": "#e2e8f0",
+    "--color-text": "#1e293b",
+    "--color-muted": "#64748b",
+    "--color-navy": "#0f172a",
+    "--color-blue": "#0A4B9C",
+    "--color-primary": "#0A4B9C",
+    "--color-red": "#ea580c",
+    "--color-green": "#10b981",
+    "--color-amber": "#f59e0b",
+    "--color-accent": "#ea580c",
+    "--color-sidebar-bg": "#0A4B9C",
+    "--color-sidebar-text": "#eef4fc",
+    "--color-sidebar-text-hover": "#ffffff",
+    "--color-sidebar-active-bg": "#04244D",
+    "--color-sidebar-active-text": "#ffffff",
+    "--color-sidebar-border": "transparent"
+  },
+  "custom1": {
+    "--color-bg": "#a19375",
+    "--color-card": "#FFFFFF",
+    "--color-border": "#D8D2C8",
+    "--color-text": "#1C1C1C",
+    "--color-muted": "#6e5221",
+    "--color-primary": "#b6ecdf",
+    "--color-accent": "#B08A4A",
+    "--color-sidebar-bg": "#F3F0EA",
+    "--color-sidebar-text": "#6E6A63",
+    "--color-sidebar-text-hover": "#1C1C1C",
+    "--color-sidebar-active-bg": "#E7E1D8",
+    "--color-sidebar-active-text": "#1F3D36",
+    "--color-sidebar-border": "#D8D2C8",
+    "--color-green": "#a31414",
+    "--color-amber": "#814a4a"
+  }
+}

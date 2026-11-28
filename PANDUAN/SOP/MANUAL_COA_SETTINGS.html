@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panduan: Pemetaan Akun COA & Alur Kerja Pengaturan</title>
+    <style>
+        :root {
+            --primary:    #1e3a8a;
+            --secondary:  #3b82f6;
+            --accent:     #10b981;
+            --warning:    #f59e0b;
+            --danger:     #ef4444;
+            --bg-body:    #f8fafc;
+            --text-main:  #1e293b;
+            --border:     #e2e8f0;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text-main);
+            background: var(--bg-body);
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 50px 60px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+        }
+        header {
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+            padding-bottom: 24px;
+            margin-bottom: 48px;
+        }
+        h1 { color: var(--primary); font-size: 2rem; margin-bottom: 6px; }
+        .subtitle { color: #64748b; font-size: 1.05rem; font-weight: 500; }
+        h2 {
+            color: var(--secondary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+            margin-top: 48px;
+            font-size: 1.5rem;
+        }
+        h3 { color: var(--primary); font-size: 1.15rem; margin-top: 28px; }
+        p { margin-bottom: 14px; text-align: justify; }
+
+        .chip {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            vertical-align: middle;
+        }
+        .chip-ok    { background: #d1fae5; color: #065f46; }
+        .chip-fixed { background: #fee2e2; color: #991b1b; }
+
+        .summary-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 24px 0; }
+        .summary-table th {
+            background: var(--primary);
+            color: #fff;
+            padding: 10px 14px;
+            text-align: left;
+        }
+        .summary-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+        .summary-table tr:hover td { background: #f1f5f9; }
+
+        .card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin: 20px 0;
+        }
+        .card-blue  { border-left: 5px solid var(--secondary); background: #eff6ff; }
+        .card-green { border-left: 5px solid var(--accent);    background: #ecfdf5; }
+        .card-amber { border-left: 5px solid var(--warning);   background: #fffbeb; }
+        .card-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 10px; }
+
+        .journal-flow {
+            font-family: 'Courier New', monospace;
+            background: #0f172a;
+            color: #e2e8f0;
+            border-radius: 8px;
+            padding: 20px 24px;
+            font-size: 0.88rem;
+            line-height: 1.9;
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+        .journal-flow .dr  { color: #60a5fa; }
+        .journal-flow .cr  { color: #34d399; }
+        .journal-flow .cmt { color: #94a3b8; font-style: italic; }
+
+        .flow-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            margin: 24px 0;
+        }
+        .flow-box {
+            width: 100%;
+            max-width: 600px;
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            padding: 16px 20px;
+            text-align: center;
+        }
+        .flow-box h4 { margin: 0 0 6px; color: #60a5fa; font-size: 1rem; }
+        .flow-box p  { margin: 0; font-size: 0.88rem; color: #cbd5e1; text-align: center; }
+        .flow-box.hl { border-color: var(--accent); }
+        .flow-box.hl h4 { color: #34d399; }
+        .arrow-down {
+            width: 3px;
+            height: 28px;
+            background: var(--secondary);
+            position: relative;
+        }
+        .arrow-down::after {
+            content: '';
+            position: absolute;
+            bottom: -9px;
+            left: -7px;
+            border-width: 9px 9px 0;
+            border-style: solid;
+            border-color: var(--secondary) transparent transparent;
+        }
+
+        .note-box {
+            background: #fffbeb;
+            border: 1px solid var(--warning);
+            color: #92400e;
+            border-radius: 8px;
+            padding: 14px 18px;
+            font-size: 0.93rem;
+            margin: 20px 0;
+        }
+        .ok-box {
+            background: #ecfdf5;
+            border: 1px solid var(--accent);
+            color: #065f46;
+            border-radius: 8px;
+            padding: 14px 18px;
+            font-size: 0.93rem;
+            margin: 20px 0;
+        }
+        ul li { margin-bottom: 6px; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; padding: 0; }
+            .journal-flow { background: #f1f5f9; color: black; border: 1px solid #ccc; }
+            .flow-box { background: white; color: black; border: 1px solid var(--primary); }
+            .flow-box h4 { color: var(--primary); }
+            .flow-box p  { color: black; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="no-print" style="text-align:right;margin-bottom:20px;">
+        <button onclick="window.print()" style="padding:10px 20px;background:var(--primary);color:white;border:none;border-radius:6px;cursor:pointer;font-weight:bold;">
+            Cetak Dokumen
+        </button>
+    </div>
+
+    <header>
+        <h1>PANDUAN: PEMETAAN AKUN COA &amp; ALUR PENGATURAN</h1>
+        <div class="subtitle">Memahami Arsitektur Konfigurasi Akun dalam Sistem ERP PILAR</div>
+    </header>
+
+    <p>Dokumen ini menjawab pertanyaan umum: <em>"Saya sudah membuat akun di COA Master, tapi mengapa tidak ada tempat untuk mengaturnya di halaman Settings?"</em>
+    Jawabannya bergantung pada <strong>jenis akun</strong> &mdash; beberapa akun dikonfigurasi secara global di form Settings, sebagian lagi dikonfigurasi <em>per-transaksi</em> di modul yang lebih spesifik. Berikut peta lengkapnya.</p>
+
+    <!-- RINGKASAN -->
+    <h2>Ringkasan Cepat: Di Mana Setiap Akun Diatur</h2>
+
+    <table class="summary-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Akun COA</th>
+                <th>Status</th>
+                <th>Lokasi Konfigurasi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td><strong>Hutang PPh 23 Jasa</strong><br><small>02-2300-12</small></td>
+                <td><span class="chip chip-ok">Terakomodasi</span></td>
+                <td>Master Tarif Pajak &rarr; field COA per-Tarif</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td><strong>Hutang PPh 4(2) Konstruksi</strong><br><small>02-2300-13</small></td>
+                <td><span class="chip chip-ok">Terakomodasi</span></td>
+                <td>Master Tarif Pajak &rarr; field COA per-Tarif</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td><strong>Bank Operasional</strong><br><small>01-1100-10</small></td>
+                <td><span class="chip chip-ok">Terakomodasi</span></td>
+                <td>Master Data &rarr; Rekening Bank (Multi-Bank)</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td><strong>Bank Payroll</strong><br><small>01-1100-11</small></td>
+                <td><span class="chip chip-ok">Terakomodasi</span></td>
+                <td>Master Data &rarr; Rekening Bank + Jurnal 2-Tahap Payroll</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td><strong>Uang Muka Pelanggan (DP Customer)</strong><br><small>02-2200-10</small></td>
+                <td><span class="chip chip-fixed">Telah Ditambahkan ke UI</span></td>
+                <td>Settings &rarr; Pengaturan Akuntansi &rarr; <em>Uang Muka Diterima dari Pelanggan</em></td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td><strong>PPh 25 Dibayar Dimuka</strong><br><small>01-1500-13</small></td>
+                <td><span class="chip chip-fixed">Telah Ditambahkan ke UI</span></td>
+                <td>Settings &rarr; Pengaturan Akuntansi &rarr; <em>PPh 25 Dibayar Dimuka (Angsuran Bulanan)</em></td>
+            </tr>
+        </tbody>
+    </table>
+
+
+    <!-- BAGIAN 1: WHT -->
+    <h2>1. Hutang PPh 23 &amp; PPh 4(2): Mengapa Tidak di Settings Umum?</h2>
+
+    <div class="card card-blue">
+        <div class="card-title">Prinsip Arsitektur: Satu Akun per Objek Pajak</div>
+        <p>Jika hutang PPh 23 dan 4(2) dimasukkan sebagai satu slot di Settings umum, sistem tidak mampu membedakan posting ketika dalam satu tagihan terdapat beberapa jenis potongan sekaligus (misal: PPh 23 Jasa 2% dan PPh 4(2) Konstruksi 1,75%). Setiap jenis pajak potong-pungut memiliki akun hutang yang berbeda karena kode SPT-nya pun berbeda.</p>
+    </div>
+
+    <h3>Cara Konfigurasi yang Benar</h3>
+    <p>Pemetaan akun untuk Withholding Tax (WHT) dilakukan di level <strong>Baris Tarif Pajak</strong>:</p>
+    <ol>
+        <li>Masuk ke <strong>Dasar Pengenaan Pajak &rarr; Tab "Tarif Pajak"</strong>.</li>
+        <li>Pilih tarif (misalnya: <code>PPH23-JASA</code>).</li>
+        <li>Pada field <strong>"Akun COA Utang Pemotongan"</strong>, pilih <code>02-2300-12 &mdash; Hutang PPh 23 Jasa</code>.</li>
+        <li>Lakukan hal sama untuk <code>PPH42-KONS</code> &rarr; pilih <code>02-2300-13 &mdash; Hutang PPh 4(2) Konstruksi</code>.</li>
+    </ol>
+
+    <div class="note-box">
+        <strong>Perhatian:</strong> Jika kolom "Akun COA" di baris tarif PPh masih kosong, sistem akan <strong>menolak posting</strong> invoice pembelian yang menggunakan tarif tersebut. Pastikan setiap tarif PPh sudah dipetakan ke akun hutangnya masing-masing sebelum melakukan transaksi.
+    </div>
+
+    <h3>Contoh Jurnal Otomatis: Invoice Vendor Dipotong PPh 23</h3>
+    <p>Skenario: Tagihan jasa subkon Rp 10.000.000, dipotong PPh 23 Jasa 2%:</p>
+    <div class="journal-flow">
+<span class="cmt">-- Invoice Pembelian Jasa (Posting Otomatis) --</span>
+<span class="dr">  DR  Beban Jasa Subkontraktor           10.000.000</span>
+<span class="cr">    CR  Hutang Usaha (AP)                   9.800.000</span>
+<span class="cr">    CR  Hutang PPh 23 Jasa (02-2300-12)       200.000</span>
+<span class="cmt">                                           ─────────</span>
+<span class="cmt">                                           10.000.000 (Balance)</span>
+    </div>
+
+
+    <!-- BAGIAN 2: BANK -->
+    <h2>2. Bank Operasional &amp; Bank Payroll: Mengapa Tidak di Settings Umum?</h2>
+
+    <div class="card card-blue">
+        <div class="card-title">Prinsip Arsitektur: Sistem Multi-Rekening Bank</div>
+        <p>Form Settings Akuntansi hanya memuat Kas Utama (Tunai) dan Kas Kecil karena keduanya fisik. Rekening bank tidak dimasukkan ke sini karena satu perusahaan bisa memiliki banyak rekening bank (BCA, Mandiri, BNI, dll.). Menjadikannya satu slot di Settings berarti hanya bisa menampung satu bank saja.</p>
+    </div>
+
+    <h3>Cara Mendaftarkan Rekening Bank</h3>
+    <ol>
+        <li>Masuk ke <strong>Banking &rarr; Rekening Bank</strong>.</li>
+        <li>Klik <strong>Tambah Rekening</strong>.</li>
+        <li>Isi nama bank, nomor rekening, dan nama pemilik rekening.</li>
+        <li>Pilih Akun COA yang sesuai:<br>
+            &nbsp;&nbsp;&ndash; Rekening BCA Operasional &rarr; <code>01-1100-10</code><br>
+            &nbsp;&nbsp;&ndash; Rekening Mandiri Payroll &rarr; <code>01-1100-11</code>
+        </li>
+    </ol>
+
+    <h3>Alur Khusus: Mengapa Bank Payroll Tidak Langsung Muncul di Jurnal Slip Gaji?</h3>
+    <p>Sistem menerapkan prinsip <strong>Akrual 2 Tahap</strong> untuk memisahkan pengakuan beban gaji dari pencairan dana:</p>
+
+    <div class="flow-wrap">
+        <div class="flow-box">
+            <h4>TAHAP 1 &mdash; Posting Slip Gaji Bulanan</h4>
+            <p>Sistem mengakui beban gaji dan kewajiban karyawan.<br>
+               <code>DR Beban Gaji &rarr; CR Hutang Gaji Karyawan</code><br>
+               <em>Bank belum berkurang pada tahap ini.</em></p>
+        </div>
+        <div class="arrow-down"></div>
+        <div class="flow-box">
+            <h4>TAHAP 2 &mdash; Pencairan Transfer Gaji</h4>
+            <p>Dilakukan via modul <strong>Kas Keluar</strong>.<br>
+               Pilih Sumber Dana: <em>Bank Payroll (01-1100-11)</em><br>
+               Pilih Tujuan: <em>Hutang Gaji Karyawan (02-2100-10)</em></p>
+        </div>
+        <div class="arrow-down"></div>
+        <div class="flow-box hl">
+            <h4>Jurnal Otomatis Pencairan</h4>
+            <p><code>DR Hutang Gaji Karyawan &rarr; CR Bank Payroll</code><br>
+               <em>Rekening bank berkurang. Kewajiban lunas.</em></p>
+        </div>
+    </div>
+
+    <div class="ok-box">
+        <strong>Mengapa dipisah?</strong> Karena tanggal posting slip gaji (misal: 31 Maret) dan tanggal transfer gaji (misal: 1 April) seringkali berbeda. Pemisahan ini memastikan laporan keuangan per 31 Maret sudah mencerminkan beban gaji yang benar, meskipun kasnya belum keluar.
+    </div>
+
+
+    <!-- BAGIAN 3: DP CUSTOMER -->
+    <h2>3. Uang Muka Diterima dari Pelanggan (DP Customer) &mdash; <span class="chip chip-fixed">Baru Ditambahkan</span></h2>
+
+    <p>Akun ini adalah sisi <strong>kewajiban</strong> dari uang muka &mdash; kebalikan dari "Uang Muka Vendor" yang merupakan sisi aset. Bisnis interior dan konstruksi hampir selalu meminta DP di muka dari klien sebelum proyek dimulai.</p>
+
+    <table class="summary-table">
+        <thead><tr><th>Jenis Uang Muka</th><th>Posisi di Neraca</th><th>Terjadi Saat</th></tr></thead>
+        <tbody>
+            <tr>
+                <td><strong>Uang Muka Vendor</strong> (Anda bayar ke vendor)</td>
+                <td>Aset Lancar (Debit)</td>
+                <td>DP dikirim ke vendor sebelum barang/jasa diterima</td>
+            </tr>
+            <tr>
+                <td><strong>Uang Muka Pelanggan</strong> (Klien bayar ke Anda)</td>
+                <td>Kewajiban Lancar (Kredit)</td>
+                <td>DP diterima dari klien sebelum invoice final diterbitkan</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Alur Jurnal DP Customer</h3>
+    <p>Skenario: Klien membayar DP proyek Rp 50.000.000:</p>
+    <div class="journal-flow">
+<span class="cmt">-- Penerimaan DP dari Klien --</span>
+<span class="dr">  DR  Bank Operasional (01-1100-10)         50.000.000</span>
+<span class="cr">    CR  Uang Muka Pelanggan (02-2200-10)       50.000.000</span>
+<span class="cmt"></span>
+<span class="cmt">-- Saat Invoice Final Diterbitkan (Penyelesaian DP) --</span>
+<span class="dr">  DR  Uang Muka Pelanggan (02-2200-10)      50.000.000</span>
+<span class="cr">    CR  Piutang Usaha (01-1200-10)             50.000.000</span>
+    </div>
+
+    <div class="note-box">
+        <strong>Penting:</strong> Selama DP belum diselesaikan ke invoice final, saldo akun Uang Muka Pelanggan tetap berada di sisi Kewajiban neraca. Ini benar secara akuntansi &mdash; Anda "berhutang" pekerjaan kepada klien senilai DP tersebut.
+    </div>
+
+
+    <!-- BAGIAN 4: PPh 25 -->
+    <h2>4. PPh 25 Dibayar Dimuka (Angsuran PPh Badan) &mdash; <span class="chip chip-fixed">Baru Ditambahkan</span></h2>
+
+    <p>Bagi perusahaan berstatus Badan Hukum (PT), kewajiban membayar angsuran PPh Badan bulanan (PPh 25) adalah rutin. Akun ini berfungsi sebagai <strong>buffer/aset pajak sementara</strong> yang dikompensasikan saat laporan tahunan SPT Badan.</p>
+
+    <div class="card card-green">
+        <div class="card-title">Cara Mencatat Setoran PPh 25 Bulanan</div>
+        <ol>
+            <li>Masuk ke modul <strong>Kas Keluar</strong>.</li>
+            <li>Buat transaksi pengeluaran.</li>
+            <li>Pilih akun debit: <code>01-1500-13 &mdash; PPh 25 Dibayar Dimuka</code>.</li>
+            <li>Saldo akun ini akan terakumulasi sepanjang tahun.</li>
+            <li>Pada <strong>Tutup Buku Akhir Tahun</strong>, saldo dikompensasikan dengan Beban PPh Badan.</li>
+        </ol>
+    </div>
+
+    <div class="journal-flow">
+<span class="cmt">-- Setoran Angsuran PPh 25 (setiap bulan) --</span>
+<span class="dr">  DR  PPh 25 Dibayar Dimuka (01-1500-13)    5.000.000</span>
+<span class="cr">    CR  Bank Operasional (01-1100-10)           5.000.000</span>
+<span class="cmt"></span>
+<span class="cmt">-- Kompensasi Akhir Tahun (Tutup Buku) --</span>
+<span class="dr">  DR  Beban PPh Badan (06-6600-10)          60.000.000</span>
+<span class="cr">    CR  PPh 25 Dibayar Dimuka (01-1500-13)   60.000.000</span>
+<span class="cmt">        (Sisa selisih = Kurang/Lebih Bayar SPT)</span>
+    </div>
+
+
+    <!-- TIDAK PERLU DEFAULT -->
+    <h2>Akun yang Sengaja Tidak Ada di Form Settings</h2>
+
+    <div class="card card-amber">
+        <div class="card-title">Daftar Akun yang Memang Tidak Perlu Slot di Settings</div>
+        <ul>
+            <li><strong>Retensi Proyek</strong> (Piutang &amp; Hutang Retensi) &mdash; Dicatat manual per kontrak, nilainya bervariasi.</li>
+            <li><strong>Cadangan Kerugian Piutang</strong> &mdash; Diisi saat penutupan buku, bukan transaksi rutin harian.</li>
+            <li><strong>Dana Kerja / Kasbon Proyek</strong> &mdash; Sifatnya per-permintaan, tidak ada template otomatis.</li>
+            <li><strong>PPh Final Bunga Bank</strong> &mdash; Dipotong langsung oleh bank, dicatat manual saat rekonsiliasi.</li>
+            <li><strong>Kliring Rekonsiliasi Bank</strong> &mdash; Tertanam langsung di modul rekonsiliasi, tidak perlu konfigurasi user.</li>
+        </ul>
+    </div>
+
+
+    <!-- CHECKLIST -->
+    <h2>Checklist Settings yang Harus Diisi Sebelum Bertransaksi</h2>
+
+    <table class="summary-table">
+        <thead>
+            <tr><th>Kategori</th><th>Field di Settings</th><th>Akun yang Direkomendasikan</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td rowspan="6"><strong>Akun Operasional Dasar</strong></td>
+                <td>Piutang Usaha (AR)</td>
+                <td><code>01-1200-10</code> &mdash; Piutang Usaha</td>
+            </tr>
+            <tr>
+                <td>Hutang Usaha (AP)</td>
+                <td><code>02-2100-10</code> &mdash; Hutang Usaha</td>
+            </tr>
+            <tr>
+                <td>Kas Utama (Tunai)</td>
+                <td><code>01-1100-00</code> &mdash; Kas Utama</td>
+            </tr>
+            <tr>
+                <td>Uang Muka Vendor</td>
+                <td><code>01-1300-10</code> &mdash; Uang Muka Pembelian</td>
+            </tr>
+            <tr>
+                <td>Uang Muka Pelanggan <span class="chip chip-fixed">Baru</span></td>
+                <td><code>02-2200-10</code> &mdash; DP Proyek / <code>02-2200-11</code> &mdash; DP Furniture</td>
+            </tr>
+            <tr>
+                <td>PPh 25 Dibayar Dimuka <span class="chip chip-fixed">Baru</span></td>
+                <td><code>01-1500-13</code> &mdash; PPh 25 Dibayar Dimuka</td>
+            </tr>
+            <tr>
+                <td rowspan="2"><strong>Akun Pajak</strong></td>
+                <td>PPN Masukan</td>
+                <td><code>01-1500-10</code> &mdash; PPN Masukan</td>
+            </tr>
+            <tr>
+                <td>PPN Keluaran</td>
+                <td><code>02-2300-10</code> &mdash; PPN Keluaran</td>
+            </tr>
+            <tr>
+                <td rowspan="2"><strong>Akun Payroll</strong></td>
+                <td>Beban Gaji/Upah Dasar</td>
+                <td><code>05-5100-10</code> &mdash; Beban Gaji</td>
+            </tr>
+            <tr>
+                <td>Hutang Gaji Karyawan</td>
+                <td><code>02-2100-10</code> &mdash; Hutang Gaji Karyawan</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="ok-box">
+        <strong>Tips Verifikasi:</strong> Setelah mengisi semua Settings di atas, coba buat satu invoice percobaan (Pembelian dan Penjualan) lalu posting. Jika tidak ada pesan error <em>"Akun sistem belum dikonfigurasi"</em>, berarti semua jalur akun utama sudah terhubung dengan benar.
+    </div>
+
+</div>
+</body>
+</html>

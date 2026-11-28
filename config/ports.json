@@ -1,0 +1,6 @@
+{
+    "backend_host":  "127.0.0.1",
+    "backend_port":  8001,
+    "frontend_port":  5174,
+    "reserved_external_range":  "8900-8903"
+}

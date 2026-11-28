@@ -1,0 +1,391 @@
+{
+    "entities": [
+        {
+            "entity_name": "journal",
+            "label": "Jurnal (Generic)",
+            "prefix": "JRN",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "journal_header",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "JU",
+            "label": "Jurnal Umum",
+            "prefix": "JU",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "journal_header",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "KM",
+            "label": "Kas Masuk",
+            "prefix": "KM",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "journal_header",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "KK",
+            "label": "Kas Keluar",
+            "prefix": "KK",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "journal_header",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "PB",
+            "label": "Pembelian",
+            "prefix": "PB",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "journal_header",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "PJ",
+            "label": "Penjualan",
+            "prefix": "PJ",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "journal_header",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "upah",
+            "label": "Upah Lapangan",
+            "prefix": "UPH",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "upah_header",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "gaji",
+            "label": "Gaji Kantor",
+            "prefix": "GAJ",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "gaji_header",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "gaji_mingguan",
+            "label": "Gaji Mingguan",
+            "prefix": "GJM",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "gaji_mingguan_header",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "kasbon",
+            "label": "Kasbon",
+            "prefix": "KSB",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "kasbon",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "purchase_order",
+            "label": "Purchase Order",
+            "prefix": "PUR",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "purchase_orders",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "purchase_invoice",
+            "label": "Purchase Invoice",
+            "prefix": "INV",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "purchase_invoices",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "sales_invoice",
+            "label": "Sales Invoice",
+            "prefix": "SI",
+            "sequence_padding": 4,
+            "period_type": "monthly",
+            "table_name": "sales_invoices",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "payment",
+            "label": "Payment / Pelunasan",
+            "prefix": "PAY",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "journal_header",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "sales_payment",
+            "label": "Sales Payment",
+            "prefix": "SP",
+            "sequence_padding": 4,
+            "period_type": "monthly",
+            "table_name": "journal_header",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "bank_statement",
+            "label": "Bank Statement Line",
+            "prefix": "BSL",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "bank_statements",
+            "column_name": "index_id"
+        },
+        {
+            "entity_name": "bank_reconciliation",
+            "label": "Rekonsiliasi Bank",
+            "prefix": "BRC",
+            "sequence_padding": 4,
+            "period_type": "monthly",
+            "table_name": "bank_reconciliation_header",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "rab",
+            "label": "Estimasi RAB",
+            "prefix": "RAB",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "rab_project",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "kas_kecil",
+            "label": "Kas Kecil",
+            "prefix": "KKC",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "petty_cash",
+            "column_name": "index_id"
+        },
+        {
+            "entity_name": "vendor",
+            "label": "Vendor / Supplier",
+            "prefix": "SUP",
+            "sequence_padding": 3,
+            "period_type": "none",
+            "table_name": "vendors",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "customer",
+            "label": "Customer / Klien",
+            "prefix": "CLN",
+            "sequence_padding": 3,
+            "period_type": "none",
+            "table_name": "customers",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "cost_center",
+            "label": "Proyek / Cost Center",
+            "prefix": "PRY",
+            "sequence_padding": 3,
+            "period_type": "none",
+            "table_name": "cost_centers",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "labor_group",
+            "label": "Grup Tukang",
+            "prefix": "GRP",
+            "sequence_padding": 3,
+            "period_type": "none",
+            "table_name": "labor_groups",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "bank_account",
+            "label": "Rekening Bank",
+            "prefix": "BNK",
+            "sequence_padding": 3,
+            "period_type": "none",
+            "table_name": "bank_accounts",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "employee",
+            "label": "Karyawan",
+            "prefix": "EMP",
+            "sequence_padding": 3,
+            "period_type": "none",
+            "table_name": "employees",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "worker",
+            "label": "Pekerja Lapangan",
+            "prefix": "TKG",
+            "sequence_padding": 3,
+            "period_type": "none",
+            "table_name": "workers",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "kasbon_pelunasan",
+            "label": "Pelunasan Kasbon",
+            "prefix":  "LNS",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "journal_header",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "kasbon_reimbursement",
+            "label": "Reimbursement Kasbon",
+            "prefix": "RMB",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "journal_header",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "petty_cash_pertanggungjawaban",
+            "label": "Pertanggungjawaban Kas Kecil",
+            "prefix": "PTJ",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "journal_header",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "inv_movement",
+            "label": "Inventory Movement",
+            "prefix": "IVM",
+            "sequence_padding": 5,
+            "period_type": "monthly",
+            "table_name": "inv_movements",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "inv_stocktake",
+            "label": "Stock Opname",
+            "prefix": "STK",
+            "sequence_padding": 5,
+            "period_type": "monthly",
+            "table_name": "inv_stocktakes",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "inv_category",
+            "label": "Kategori Inventori",
+            "prefix": "KAT",
+            "sequence_padding": 3,
+            "period_type": "none",
+            "table_name": "inv_categories",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "inv_location",
+            "label": "Lokasi Inventori",
+            "prefix": "LOC",
+            "sequence_padding": 3,
+            "period_type": "none",
+            "table_name": "inv_locations",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "inv_item",
+            "label": "Item Inventori",
+            "prefix": "ITM",
+            "sequence_padding": 4,
+            "period_type": "none",
+            "table_name": "inv_items",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "fixed_assets",
+            "label": "Aset Tetap",
+            "prefix": "AST",
+            "sequence_padding": 3,
+            "period_type": "none",
+            "table_name": "fixed_assets",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "period_close_exception",
+            "label": "Exception Tutup Periode",
+            "prefix": "PEX",
+            "sequence_padding": 4,
+            "period_type": "monthly",
+            "table_name": "period_close_exceptions",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "annual_closing",
+            "label": "Tutup Buku Tahunan",
+            "prefix": "CLS",
+            "sequence_padding": 3,
+            "period_type": "none",
+            "table_name": "annual_closings",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "kwitansi",
+            "label": "Kwitansi Proyek Klien",
+            "prefix": "KWT",
+            "sequence_padding": 4,
+            "period_type": "monthly",
+            "table_name": "kwitansi",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "project_contract_addendum",
+            "label": "Addendum Kontrak Proyek (CCO)",
+            "prefix": "CCO",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "project_contract_addendums",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "vendor_contract",
+            "label": "Kontrak Kerja Subkontraktor (SPK)",
+            "prefix": "SPK",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "vendor_contracts",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "vendor_contract_billing",
+            "label": "Tagihan Kontrak Subkontraktor",
+            "prefix": "KWS",
+            "sequence_padding": 4,
+            "period_type": "monthly",
+            "table_name": "vendor_contract_billings",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "customer_dp",
+            "label": "Uang Muka Pelanggan",
+            "prefix": "DP",
+            "sequence_padding": 4,
+            "period_type": "monthly",
+            "table_name": "payment_in_header",
+            "column_name": "kode"
+        },
+        {
+            "entity_name": "tax_settlement",
+            "label": "Penyetoran Pajak & BPJS",
+            "prefix": "TS",
+            "sequence_padding": 3,
+            "period_type": "monthly",
+            "table_name": "tax_settlement_header",
+            "column_name": "kode"
+        }
+    ]
+}

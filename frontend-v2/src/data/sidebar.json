@@ -1,0 +1,1165 @@
+{
+  "groups": [
+    {
+      "id": "utama",
+      "label": "Utama",
+      "order": 10,
+      "icon": null,
+      "toggleable": false,
+      "default_open": true,
+      "items": [
+        {
+          "type": "item",
+          "idx_key": "MAIN-01",
+          "label": "Dashboard",
+          "icon": "⊞",
+          "nav_id": "nav-dashboard",
+          "action": {
+            "type": "go",
+            "args": [
+              "dashboard"
+            ]
+          },
+          "default_active": true
+        }
+      ]
+    },
+    {
+      "id": "perbankan",
+      "label": "Perbankan & Kas",
+      "order": 20,
+      "icon": "💳",
+      "toggleable": true,
+      "default_open": true,
+      "items": [
+        {
+          "type": "item",
+          "idx_key": "BNK-01",
+          "label": "Master Rekening Bank",
+          "icon": "🏦",
+          "icon_color": "var(--blue)",
+          "nav_id": "nav-bank-accounts",
+          "action": {
+            "type": "go",
+            "args": [
+              "bank",
+              "accounts"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "BNK-04",
+          "label": "Kas Masuk",
+          "icon": "↓",
+          "icon_color": "var(--green)",
+          "nav_id": "nav-KM",
+          "action": {
+            "type": "go",
+            "args": [
+              "trx",
+              "KM"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "BNK-05",
+          "label": "Kas Keluar",
+          "icon": "↑",
+          "icon_color": "var(--red)",
+          "nav_id": "nav-KK",
+          "action": {
+            "type": "go",
+            "args": [
+              "trx",
+              "KK"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "BNK-06",
+          "label": "Kas Belanja",
+          "icon": "💵",
+          "icon_color": "var(--indigo)",
+          "nav_id": "nav-kaskecil-transaksi",
+          "action": {
+            "type": "go",
+            "args": [
+              "kaskecil",
+              "transaksi"
+            ]
+          },
+          "title": "Pengambilan Kas Belanja & SPJ"
+        },
+        {
+          "type": "item",
+          "idx_key": "BNK-02",
+          "label": "Import Mutasi Bank",
+          "icon": "📥",
+          "icon_color": "var(--green)",
+          "nav_id": "nav-bank-import",
+          "action": {
+            "type": "go",
+            "args": [
+              "bank",
+              "import"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "BNK-03",
+          "label": "Review Staging & Posting",
+          "icon": "📋",
+          "icon_color": "var(--blue)",
+          "nav_id": "nav-bank-staging",
+          "action": {
+            "type": "go",
+            "args": [
+              "bank",
+              "statements"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "BNK-07",
+          "label": "Rekonsiliasi Bank",
+          "icon": "🔄",
+          "icon_color": "var(--amber)",
+          "nav_id": "nav-bank-reconciliation",
+          "action": {
+            "type": "go",
+            "args": [
+              "bank_reconciliation"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "BNK-08",
+          "label": "Laporan Kas Belanja",
+          "icon": "◈",
+          "nav_id": "nav-kaskecil-laporan",
+          "action": {
+            "type": "go",
+            "args": [
+              "kaskecil",
+              "laporan"
+            ]
+          },
+          "title": "Laporan Saldo Pemegang Kas Belanja & SPJ"
+        }
+      ]
+    },
+    {
+      "id": "pembelian",
+      "label": "Pembelian & Hutang",
+      "order": 30,
+      "icon": "🛍",
+      "toggleable": true,
+      "default_open": false,
+      "items": [
+        {
+          "type": "item",
+          "idx_key": "OPS-07",
+          "label": "Master Vendor",
+          "icon": "🏭",
+          "nav_id": "nav-master-vendor",
+          "action": {
+            "type": "go",
+            "args": [
+              "master",
+              "vendors"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "PUR-05",
+          "label": "Purchase Orders",
+          "icon": "📝",
+          "icon_color": "var(--blue)",
+          "nav_id": "nav-purchase-orders",
+          "action": {
+            "type": "go",
+            "args": [
+              "purchase",
+              "orders"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "PUR-02",
+          "label": "Faktur Pembelian",
+          "icon": "📄",
+          "icon_color": "var(--amber)",
+          "nav_id": "nav-purchase-invoices",
+          "action": {
+            "type": "go",
+            "args": [
+              "purchase",
+              "invoices"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "PUR-04",
+          "label": "Pelunasan Hutang Usaha",
+          "icon": "💸",
+          "icon_color": "var(--red)",
+          "nav_id": "nav-purchase-payments",
+          "action": {
+            "type": "go",
+            "args": [
+              "purchase",
+              "payments"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "REP-06",
+          "label": "Kartu Hutang",
+          "icon": "◶",
+          "nav_id": "nav-rep-ap",
+          "action": {
+            "type": "go",
+            "args": [
+              "rep",
+              "ap"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "REP-12",
+          "label": "Mutasi Stok & Pengadaan Barang",
+          "icon": "📦",
+          "nav_id": "nav-rep-material-procurement",
+          "action": {
+            "type": "go",
+            "args": [
+              "rep",
+              "material-procurement"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "penjualan",
+      "label": "Penjualan & Piutang",
+      "order": 40,
+      "icon": "🏷",
+      "toggleable": true,
+      "default_open": false,
+      "items": [
+        {
+          "type": "item",
+          "idx_key": "OPS-01",
+          "label": "Klien & Proyek",
+          "icon": "🤝",
+          "nav_id": "nav-master-hub",
+          "action": {
+            "type": "go",
+            "args": [
+              "master",
+              "clients-projects"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "OPS-02",
+          "label": "Penjualan",
+          "icon": "⊘",
+          "icon_color": "var(--green)",
+          "nav_id": "nav-PJ",
+          "action": {
+            "type": "go",
+            "args": [
+              "trx",
+              "PJ"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "SAL-DP",
+          "label": "Uang Muka Pelanggan",
+          "icon": "💰",
+          "icon_color": "var(--amber)",
+          "nav_id": "nav-sales-down-payments",
+          "action": {
+            "type": "go",
+            "args": [
+              "sales",
+              "down-payments"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "SAL-04",
+          "label": "Kwitansi & Termin Proyek",
+          "icon": "🧾",
+          "icon_color": "var(--cyan)",
+          "nav_id": "nav-contractor-billing",
+          "action": {
+            "type": "go",
+            "args": [
+              "sales",
+              "contractor-billings"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "SAL-05",
+          "label": "Penjualan Kas / POS",
+          "icon": "⚡",
+          "icon_color": "var(--emerald)",
+          "nav_id": "nav-direct-sales",
+          "action": {
+            "type": "go",
+            "args": [
+              "sales",
+              "direct-cash"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "SAL-03",
+          "label": "Penerimaan Penjualan",
+          "icon": "↓",
+          "icon_color": "var(--green)",
+          "nav_id": "nav-sales-payments",
+          "action": {
+            "type": "go",
+            "args": [
+              "sales",
+              "payments"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "REP-05",
+          "label": "Kartu Piutang",
+          "icon": "◷",
+          "nav_id": "nav-rep-ar",
+          "action": {
+            "type": "go",
+            "args": [
+              "rep",
+              "ar"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "REP-10",
+          "label": "Laporan Posisi Uang Muka Pelanggan (DP)",
+          "icon": "◈",
+          "nav_id": "nav-rep-dp-position",
+          "action": {
+            "type": "go",
+            "args": [
+              "rep",
+              "dp-position"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "inventory",
+      "label": "Inventori & Logistik",
+      "order": 50,
+      "icon": "📦",
+      "toggleable": true,
+      "default_open": false,
+      "items": [
+        {
+          "type": "item",
+          "idx_key": "INV-01",
+          "label": "Master Item",
+          "icon": "🗂",
+          "nav_id": "nav-inventory-items",
+          "action": {
+            "type": "go",
+            "args": [
+              "inventory",
+              "items"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "INV-02",
+          "label": "Kategori Barang",
+          "icon": "🏷️",
+          "nav_id": "nav-inventory-categories",
+          "action": {
+            "type": "go",
+            "args": [
+              "inventory",
+              "categories"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "INV-05",
+          "label": "Master Gudang & Lokasi",
+          "icon": "🏢",
+          "nav_id": "nav-inventory-locations",
+          "action": {
+            "type": "go",
+            "args": [
+              "inventory",
+              "locations"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "INV-03",
+          "label": "Mutasi Barang",
+          "icon": "🔄",
+          "nav_id": "nav-inventory-movements",
+          "action": {
+            "type": "go",
+            "args": [
+              "inventory",
+              "movements"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "INV-06",
+          "label": "Retur Material Proyek",
+          "icon": "↩️",
+          "nav_id": "nav-inventory-project-returns",
+          "action": {
+            "type": "go",
+            "args": [
+              "inventory",
+              "project-returns"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "INV-04",
+          "label": "Stock Opname",
+          "icon": "📋",
+          "nav_id": "nav-inventory-stocktake",
+          "action": {
+            "type": "go",
+            "args": [
+              "inventory",
+              "stocktake"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rab",
+      "label": "Konstruksi & RAB",
+      "order": 60,
+      "icon": "🛠",
+      "toggleable": true,
+      "default_open": false,
+      "items": [
+        {
+          "type": "item",
+          "idx_key": "RAB-01",
+          "label": "Estimasi RAB",
+          "icon": "🏗",
+          "nav_id": "nav-rab",
+          "action": {
+            "type": "go",
+            "args": [
+              "rab"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "REP-14",
+          "label": "Realisasi RAB",
+          "icon": "📐",
+          "nav_id": "nav-rep-rab-realization",
+          "action": {
+            "type": "go",
+            "args": [
+              "rep",
+              "rab-realization"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "REP-11",
+          "label": "Pemantauan Kas & Penyerapan Proyek",
+          "icon": "📊",
+          "nav_id": "nav-rep-project-cash-absorption",
+          "action": {
+            "type": "go",
+            "args": [
+              "rep",
+              "project-cash-absorption"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "REP-13",
+          "label": "Cockpit Laba Kas Proyek (Eksekutif)",
+          "icon": "💼",
+          "nav_id": "nav-rep-executive-cash-cockpit",
+          "action": {
+            "type": "go",
+            "args": [
+              "rep",
+              "executive-cash-cockpit"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sdm",
+      "label": "SDM & Penggajian",
+      "order": 70,
+      "icon": "👥",
+      "toggleable": true,
+      "default_open": false,
+      "items": [
+        {
+          "type": "sublabel",
+          "text": "Operasional Gaji"
+        },
+        {
+          "type": "sublabel",
+          "text": "Data Personalia"
+        },
+        {
+          "type": "item",
+          "idx_key": "PAY-10",
+          "label": "Master Karyawan",
+          "icon": "🧑‍💼",
+          "nav_id": "nav-labor-employees",
+          "action": {
+            "type": "go",
+            "args": [
+              "labor",
+              "employees"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "PAY-11",
+          "label": "Master Tukang",
+          "icon": "🔨",
+          "nav_id": "nav-labor-workers",
+          "action": {
+            "type": "go",
+            "args": [
+              "labor",
+              "workers"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "PAY-12",
+          "label": "Grup & Mandor",
+          "icon": "🤝",
+          "nav_id": "nav-labor-groups",
+          "action": {
+            "type": "go",
+            "args": [
+              "labor",
+              "groups"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "PAY-01",
+          "label": "Upah Lapangan",
+          "icon": "👷",
+          "nav_id": "nav-labor-upah",
+          "action": {
+            "type": "go",
+            "args": [
+              "labor",
+              "upah"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "PAY-02",
+          "label": "Gaji Kantor",
+          "icon": "👨💼",
+          "nav_id": "nav-labor-gaji",
+          "action": {
+            "type": "go",
+            "args": [
+              "labor",
+              "gaji"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "PAY-03",
+          "label": "Gaji Mingguan",
+          "icon": "💵",
+          "nav_id": "nav-labor-gaji-mingguan",
+          "action": {
+            "type": "go",
+            "args": [
+              "labor",
+              "gaji-mingguan"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "PAY-04",
+          "label": "Kasbon",
+          "icon": "◎",
+          "nav_id": "nav-labor-kasbon",
+          "action": {
+            "type": "go",
+            "args": [
+              "labor",
+              "kasbon"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "PAY-13",
+          "label": "Pembayaran Payroll",
+          "icon": "↗",
+          "nav_id": "nav-payroll-payments",
+          "action": {
+            "type": "go",
+            "args": [
+              "payroll",
+              "payments"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "PAY-05",
+          "label": "Per Grup",
+          "icon": "◧",
+          "nav_id": "nav-laprep-grup",
+          "action": {
+            "type": "go",
+            "args": [
+              "laprep",
+              "grup"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "PAY-06",
+          "label": "Per Proyek",
+          "icon": "◈",
+          "nav_id": "nav-laprep-proyek",
+          "action": {
+            "type": "go",
+            "args": [
+              "laprep",
+              "proyek"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "PAY-07",
+          "label": "Histori Individu",
+          "icon": "◫",
+          "nav_id": "nav-laprep-individu",
+          "action": {
+            "type": "go",
+            "args": [
+              "laprep",
+              "individu"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "PAY-08",
+          "label": "Outstanding Kasbon",
+          "icon": "◉",
+          "nav_id": "nav-laprep-kasbon",
+          "action": {
+            "type": "go",
+            "args": [
+              "laprep",
+              "kasbon"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "PAY-09",
+          "label": "Biaya TK",
+          "icon": "◷",
+          "nav_id": "nav-laprep-biaya",
+          "action": {
+            "type": "go",
+            "args": [
+              "laprep",
+              "biaya"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "PAY-17",
+          "label": "Laporan Pajak (PPh 21)",
+          "icon": "🧾",
+          "nav_id": "nav-laprep-pajak",
+          "action": {
+            "type": "go",
+            "args": [
+              "laprep",
+              "pajak"
+            ]
+          },
+          "title": "Rekapitulasi Objek Pajak Karyawan & Tukang"
+        },
+        {
+          "type": "item",
+          "idx_key": "PAY-14",
+          "label": "Ringkasan Beban Upah & Gaji",
+          "icon": "💼",
+          "nav_id": "nav-rep-owner-payroll",
+          "action": {
+            "type": "go",
+            "args": [
+              "rep",
+              "owner-payroll"
+            ]
+          },
+          "title": "Ringkasan Beban Upah & Gaji"
+        },
+        {
+          "type": "item",
+          "idx_key": "PAY-15",
+          "label": "Analisis Tenaga Kerja Proyek",
+          "icon": "🏗️",
+          "nav_id": "nav-rep-project-labor",
+          "action": {
+            "type": "go",
+            "args": [
+              "rep",
+              "project-labor"
+            ]
+          },
+          "title": "Analisis Tenaga Kerja Proyek"
+        },
+        {
+          "type": "item",
+          "idx_key": "PAY-16",
+          "label": "Matriks Biaya Proyek",
+          "icon": "📊",
+          "nav_id": "nav-rep-project-labor-matrix",
+          "action": {
+            "type": "go",
+            "args": [
+              "rep",
+              "project-labor-matrix"
+            ]
+          },
+          "title": "Matriks Biaya Tenaga Kerja Proyek"
+        }
+      ]
+    },
+    {
+      "id": "aset",
+      "label": "Aset Tetap",
+      "order": 75,
+      "icon": "🏢",
+      "toggleable": true,
+      "default_open": false,
+      "items": [
+        {
+          "type": "item",
+          "idx_key": "AST-01",
+          "label": "Daftar Aset",
+          "icon": "🏛",
+          "nav_id": "nav-aset-daftar",
+          "action": {
+            "type": "go",
+            "args": [
+              "aset",
+              "daftar"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "AST-02",
+          "label": "Kategori Aset",
+          "icon": "⚙",
+          "nav_id": "nav-aset-kategori",
+          "action": {
+            "type": "go",
+            "args": [
+              "aset",
+              "kategori"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "keuangan",
+      "label": "Keuangan & Akuntansi",
+      "order": 80,
+      "icon": "📈",
+      "toggleable": true,
+      "default_open": false,
+      "items": [
+        {
+          "type": "item",
+          "idx_key": "OPS-04",
+          "label": "Master COA",
+          "icon": "⊞",
+          "nav_id": "nav-coa-list",
+          "action": {
+            "type": "go",
+            "args": [
+              "coa"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "OPS-05",
+          "label": "Export / Import COA",
+          "icon": "📥",
+          "nav_id": "nav-coa-setup",
+          "action": {
+            "type": "go",
+            "args": [
+              "coa-setup"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "FIN-02",
+          "label": "Jurnal Umum",
+          "icon": "✎",
+          "nav_id": "nav-JU",
+          "action": {
+            "type": "go",
+            "args": [
+              "trx",
+              "JU"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "FIN-04",
+          "label": "Saldo Awal & Koreksi",
+          "icon": "◎",
+          "nav_id": "nav-saldo-awal",
+          "action": {
+            "type": "go",
+            "args": [
+              "saldo-awal"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "FIN-03",
+          "label": "Riwayat & Audit Trail",
+          "icon": "☰",
+          "nav_id": "nav-riwayat",
+          "action": {
+            "type": "go",
+            "args": [
+              "riwayat"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "REP-01",
+          "label": "Trial Balance",
+          "icon": "◧",
+          "nav_id": "nav-rep-tb",
+          "action": {
+            "type": "go",
+            "args": [
+              "rep",
+              "tb"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "REP-02",
+          "label": "Laba Rugi",
+          "icon": "◈",
+          "nav_id": "nav-rep-pl",
+          "action": {
+            "type": "go",
+            "args": [
+              "rep",
+              "pl"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "REP-03",
+          "label": "Neraca",
+          "icon": "◉",
+          "nav_id": "nav-rep-bs",
+          "action": {
+            "type": "go",
+            "args": [
+              "rep",
+              "bs"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "REP-CF",
+          "label": "Arus Kas",
+          "icon": "💧",
+          "nav_id": "nav-rep-cf",
+          "action": {
+            "type": "go",
+            "args": [
+              "rep",
+              "cf"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "REP-04",
+          "label": "Buku Besar",
+          "icon": "◫",
+          "nav_id": "nav-rep-bb",
+          "action": {
+            "type": "go",
+            "args": [
+              "rep",
+              "bb"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "REP-07",
+          "label": "Rekap Pajak",
+          "icon": "◻",
+          "nav_id": "nav-rep-tax",
+          "action": {
+            "type": "go",
+            "args": [
+              "rep",
+              "tax"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pengaturan",
+      "label": "Pengaturan",
+      "order": 90,
+      "icon": "⚙️",
+      "toggleable": true,
+      "default_open": false,
+      "items": [
+        {
+          "type": "item",
+          "idx_key": "FIN-08",
+          "label": "Pengaturan",
+          "icon": "⚙",
+          "nav_id": "nav-settings",
+          "action": {
+            "type": "go",
+            "args": [
+              "settings"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "TAX-01",
+          "label": "Dasar Pajak",
+          "icon": "⚖",
+          "nav_id": "nav-settings-tax-base",
+          "action": {
+            "type": "go",
+            "args": [
+              "settings",
+              "tax-base"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "FIN-09",
+          "label": "Tutup Buku & Periode",
+          "icon": "🔒",
+          "nav_id": "nav-settings-periods",
+          "action": {
+            "type": "go",
+            "args": [
+              "settings",
+              "periods"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "SYS-03",
+          "label": "Cabang / Lokasi",
+          "icon": "🏢",
+          "nav_id": "nav-settings-branches",
+          "action": {
+            "type": "go",
+            "args": [
+              "settings",
+              "branches"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "SYS-04",
+          "label": "Pengaturan Tema",
+          "icon": "🎨",
+          "nav_id": "nav-settings-theme",
+          "action": {
+            "type": "go",
+            "args": [
+              "settings",
+              "theme"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "FIN-07",
+          "label": "Panduan Pemakai & SOP",
+          "icon": "📚",
+          "nav_id": "nav-panduan",
+          "action": {
+            "type": "go",
+            "args": [
+              "panduan"
+            ]
+          },
+          "title": "Buku Panduan Pemakai & Standar Operasional Prosedur (SOP)"
+        },
+        {
+          "type": "item",
+          "idx_key": "SYS-02",
+          "label": "Admin Tools",
+          "icon": "🛠",
+          "icon_color": "var(--muted)",
+          "nav_id": "nav-admin",
+          "action": {
+            "type": "navigate",
+            "url": "/admin-tools"
+          }
+        }
+      ]
+    },
+    {
+      "id": "alat",
+      "label": "Alat Data",
+      "order": 100,
+      "icon": "🔧",
+      "toggleable": true,
+      "default_open": false,
+      "items": [
+        {
+          "type": "item",
+          "idx_key": "FIN-05",
+          "label": "Import / Export",
+          "icon": "⇅",
+          "nav_id": "nav-impex",
+          "action": {
+            "type": "go",
+            "args": [
+              "impex"
+            ]
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "SYS-01",
+          "label": "Backup Database",
+          "icon": "💾",
+          "icon_color": "var(--blue)",
+          "nav_id": "nav-backup-db",
+          "title": "Download file backup database",
+          "action": {
+            "type": "backup"
+          },
+          "hidden": true
+        },
+        {
+          "type": "item",
+          "idx_key": "SYS-05",
+          "label": "Audit Skema DB",
+          "icon": "🛡️",
+          "nav_id": "nav-db-test",
+          "action": {
+            "type": "open",
+            "url": "/db-test"
+          }
+        },
+        {
+          "type": "item",
+          "idx_key": "FIN-06",
+          "label": "Struktur Database",
+          "icon": "⊟",
+          "nav_id": "nav-dbstruct",
+          "action": {
+            "type": "go",
+            "args": [
+              "dbstruct"
+            ]
+          },
+          "hidden": true
+        }
+      ]
+    }
+  ]
+}

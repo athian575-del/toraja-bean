@@ -1,0 +1,35 @@
+# Added by code-review-graph
+.code-review-graph/
+
+# Build & release artifacts
+Build_Output/
+release/
+frontend-v2/node_modules/
+frontend-v2/dist/
+
+# Database backups and working files
+dbx/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python, pytest, & logs
+__pycache__/
+*.py[cod]
+*.log
+*.log.*
+.pytest_cache/
+.pytest-*
+.pytest_tmp*
+_wp*_logs/
+full_test_*.txt
+
+# Scratch & disposable test docs
+scratch/
+tests/bolehhapus/*
+!tests/bolehhapus/.gitkeep
+*.lock
+
+# Graphify generated cache
+graphify-out/
+frontend-v2/graphify-out/

@@ -1,0 +1,48 @@
+NOTIS LISENSI GNU LGPL (LESSER GENERAL PUBLIC LICENSE) v2.1+
+--------------------------------------------------------------------------------
+
+Komponen berikut dilisensikan di bawah GNU Lesser General Public License
+(LGPL) versi 2.1 atau lebih baru dan disertakan dalam aplikasi ini dalam
+bentuk DLL yang di-LINK SECARA DINAMIS:
+
+  - GLib      (libglib-2.0-0.dll, libgobject-2.0-0.dll, libgthread, dst.)
+  - Pango     (libpango-*.dll, libpangocairo, libpangoft2, libpangowin32)
+  - Cairo     (libcairo-2.dll)
+  - Gdk-Pixbuf (libgdk_pixbuf-*.dll)
+  - gettext / intl runtime (intl.dll / libintl)
+
+Sesuai ketentuan LGPL:
+
+1. Aplikasi ini TIDAK memodifikasi komponen-komponen tersebut; DLL disertakan
+   dalam bentuk asli hasil distribusi resmi MSYS2 untuk Windows.
+
+2. Karena linkage bersifat dinamis dan komponen dapat diganti secara
+   independen, pengguna berhak untuk mengganti dan mereverse-engineer
+   komponen-komponen LGPL tersebut sesuai ketentuan LGPL.
+
+3. Kode sumber komponen-komponen di atas tersedia secara publik tanpa biaya:
+     - GLib / Pango / Cairo / Gdk-Pixbuf: https://gitlab.gnome.org/GNOME
+     - gettext: https://www.gnu.org/software/gettext/
+     - Mirror resmi MSYS2: https://github.com/msys2/MINGW-packages
+
+4. Teks lengkap GNU LGPL v2.1 dapat diperoleh di:
+     https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt
+
+   Teks singkat inti kewajiban: Anda bebas menjalankan, menyalin,
+   memodifikasi, dan mendistribusikan ulang pustaka berlisensi LGPL ini;
+   aplikasi yang menggunakannya secara dinamis tidak wajib berlisensi GPL,
+   selama notis dan ketersediaan kode sumber pustaka seperti di atas
+   disertakan.
+
+5. Komponen native lain yang disertakan namun BUKAN LGPL:
+     - FreeType    : FreeType License (BSD-style) atau GPLv2
+     - HarfBuzz    : MIT-style (Old MIT)
+     - Fontconfig  : MIT
+     - libpng      : PNG Reference Library License (libpng license)
+     - zlib        : zlib License
+     - libexpat    : MIT License
+     - Brotli      : MIT License
+
+Komponen di atas tidak mengharuskan aplikasi ini berlisensi LGPL/GPL karena
+tidak ada yang di-link secara statis ke aplikasi dan semuanya merupakan
+karya yang berdiri sendiri (merekan berdiri sendiri/separate works).

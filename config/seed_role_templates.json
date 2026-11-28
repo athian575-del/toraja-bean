@@ -1,0 +1,84 @@
+{
+  "templates": [
+    {
+      "name": "Owner",
+      "locked": true,
+      "matrix": {
+        "M-146": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "admin": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "bank": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "coa": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "coa_saldo_awal": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "fixed_asset": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "journal": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "journal_entry": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "kasbon": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "payroll": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "purchase": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "rab": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "reports": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "sales": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "settings": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1}
+      }
+    },
+    {
+      "name": "Manajer",
+      "locked": false,
+      "matrix": {
+        "M-146": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "admin": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "bank": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "coa": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "coa_saldo_awal": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "fixed_asset": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "journal": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "journal_entry": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "kasbon": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "payroll": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "purchase": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "rab": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "reports": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "sales": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 1, "can_post": 1, "can_void": 1},
+        "settings": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0}
+      }
+    },
+    {
+      "name": "Kasir",
+      "locked": false,
+      "matrix": {
+        "bank": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "kasbon": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "reports": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "sales": {"can_view": 1, "can_create": 1, "can_edit": 1, "can_delete": 0, "can_post": 0, "can_void": 0}
+      }
+    },
+    {
+      "name": "Viewer",
+      "locked": false,
+      "matrix": {
+        "M-146": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "admin": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "bank": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "coa": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "coa_saldo_awal": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "fixed_asset": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "journal": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "journal_entry": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "kasbon": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "payroll": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "purchase": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "rab": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "reports": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "sales": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0},
+        "settings": {"can_view": 1, "can_create": 0, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0}
+      }
+    },
+    {
+      "name": "Mandor Lapangan",
+      "locked": false,
+      "matrix": {
+        "payroll": {"can_view": 1, "can_create": 1, "can_edit": 0, "can_delete": 0, "can_post": 0, "can_void": 0}
+      }
+    }
+  ]
+}

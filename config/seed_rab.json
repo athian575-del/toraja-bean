@@ -1,0 +1,132 @@
+{
+  "rab_satuan": [
+    {
+      "kode": "m",
+      "nama": "Meter",
+      "created_by": 1,
+      "branch_id": 0
+    },
+    {
+      "kode": "m2",
+      "nama": "Meter Persegi",
+      "created_by": 1,
+      "branch_id": 0
+    },
+    {
+      "kode": "m3",
+      "nama": "Meter Kubik",
+      "created_by": 1,
+      "branch_id": 0
+    },
+    {
+      "kode": "kg",
+      "nama": "Kilogram",
+      "created_by": 1,
+      "branch_id": 0
+    },
+    {
+      "kode": "ton",
+      "nama": "Ton",
+      "created_by": 1,
+      "branch_id": 0
+    },
+    {
+      "kode": "bh",
+      "nama": "Buah",
+      "created_by": 1,
+      "branch_id": 0
+    },
+    {
+      "kode": "ls",
+      "nama": "Lump Sum",
+      "created_by": 1,
+      "branch_id": 0
+    },
+    {
+      "kode": "OH",
+      "nama": "Orang Hari",
+      "created_by": 1,
+      "branch_id": 0
+    },
+    {
+      "kode": "unit",
+      "nama": "Unit",
+      "created_by": 1,
+      "branch_id": 0
+    },
+    {
+      "kode": "set",
+      "nama": "Set",
+      "created_by": 1,
+      "branch_id": 0
+    },
+    {
+      "kode": "ttk",
+      "nama": "Titik",
+      "created_by": 1,
+      "branch_id": 0
+    },
+    {
+      "kode": "btg",
+      "nama": "Batang",
+      "created_by": 1,
+      "branch_id": 0
+    },
+    {
+      "kode": "lbr",
+      "nama": "Lembar",
+      "created_by": 1,
+      "branch_id": 0
+    },
+    {
+      "kode": "zak",
+      "nama": "Zak",
+      "created_by": 1,
+      "branch_id": 0
+    }
+  ],
+  "rab_fase_master": [
+    {
+      "kode": "PERSIAPAN",
+      "nama": "Pekerjaan Persiapan",
+      "urutan": 1,
+      "created_by": 1,
+      "branch_id": 0
+    },
+    {
+      "kode": "STRUKTUR",
+      "nama": "Pekerjaan Struktur",
+      "urutan": 2,
+      "created_by": 1,
+      "branch_id": 0
+    },
+    {
+      "kode": "ARSITEKTUR",
+      "nama": "Pekerjaan Arsitektur",
+      "urutan": 3,
+      "created_by": 1,
+      "branch_id": 0
+    },
+    {
+      "kode": "MEP",
+      "nama": "Mekanikal Elektrikal Plumbing",
+      "urutan": 4,
+      "created_by": 1,
+      "branch_id": 0
+    },
+    {
+      "kode": "FINISHING",
+      "nama": "Pekerjaan Finishing",
+      "urutan": 5,
+      "created_by": 1,
+      "branch_id": 0
+    },
+    {
+      "kode": "LAINNYA",
+      "nama": "Pekerjaan Lainnya",
+      "urutan": 99,
+      "created_by": 1,
+      "branch_id": 0
+    }
+  ]
+}

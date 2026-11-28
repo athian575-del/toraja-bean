@@ -1,0 +1,28 @@
+{
+  "schema_version": [
+    {
+      "version": 87,
+      "notes": "RC29-v9 (DBV-87) - purchase_invoices.po_kode soft-link + location_kode FK inv_locations"
+    },
+    {
+      "version": 87,
+      "notes": "DBV-87: case-insensitive unique username index + UTC auth timestamps"
+    },
+    {
+      "version": 87,
+      "notes": "DBV-87: sessions table for device-bound rolling sessions and server-side revocation"
+    },
+    {
+      "version": 87,
+      "notes": "DBV-87: Standardisasi kolom bank_account_kode & sumber_dana_kode pada kasbon, petty_cash, tax_settlement_header"
+    },
+    {
+      "version": 87,
+      "notes": "DBV-87: Kolom status DRAFT-POSTED dan audit trail pada tabel kasbon"
+    },
+    {
+      "version": 87,
+      "notes": "DBV-87: Tabel mandiri kwitansi, project_contract_addendums, vendor_contracts, vendor_contract_billings"
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buku Panduan: Inisiasi & Setup Awal Sistem</title>
+    <style>
+        :root {
+            --primary: #1e3a8a; /* Blue 900 */
+            --secondary: #3b82f6; /* Blue 500 */
+            --accent: #10b981; /* Emerald 500 */
+            --bg-body: #f8fafc;
+            --text-main: #1e293b;
+            --border: #e2e8f0;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 50px 60px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        header {
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+        h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            color: #64748b;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        h2 {
+            color: var(--secondary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+            margin-top: 40px;
+            font-size: 1.6rem;
+        }
+        h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-top: 24px;
+        }
+        p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+        .step-box {
+            background: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        .step-box h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .warning-box {
+            background: #fffbeb;
+            border: 1px solid #f59e0b;
+            color: #b45309;
+            padding: 16px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        
+        /* Infographic Styles */
+        .infographic {
+            margin-top: 60px;
+            padding: 40px;
+            background: #0f172a;
+            color: white;
+            border-radius: 12px;
+        }
+        .info-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            color: #e2e8f0;
+        }
+        .flow-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+        .flow-step {
+            background: #1e293b;
+            border: 2px solid var(--secondary);
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+        }
+        .flow-step h4 {
+            margin: 0 0 8px 0;
+            color: #60a5fa;
+            font-size: 1.2rem;
+        }
+        .flow-step p {
+            margin: 0;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+        .flow-arrow {
+            width: 4px;
+            height: 30px;
+            background: var(--secondary);
+            position: relative;
+        }
+        .flow-arrow::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: -8px;
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: var(--secondary) transparent transparent transparent;
+        }
+
+        /* Print Settings */
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; padding: 0; }
+            .step-box { border: 1px solid var(--border); }
+            .infographic { background: white; color: black; border: 2px solid var(--primary); page-break-inside: avoid; }
+            .info-title { color: var(--primary); }
+            .flow-step { background: white; border-color: var(--primary); }
+            .flow-step h4 { color: var(--primary); }
+            .flow-step p { color: black; }
+            .flow-arrow { background: var(--primary); }
+            .flow-arrow::after { border-color: var(--primary) transparent transparent transparent; }
+            .no-print { display: none; }
+            .page-break { page-break-before: always; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="no-print" style="text-align: right; margin-bottom: 20px;">
+        <button onclick="window.print()" style="padding: 10px 20px; background: var(--primary); color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">🖨️ Cetak Dokumen</button>
+    </div>
+
+    <header>
+        <h1>BUKU PANDUAN SETUP AWAL</h1>
+        <div class="subtitle">Standard Operating Procedure (SOP) Instalasi Node & Inisiasi Database</div>
+    </header>
+
+    <p>Selamat datang di Buku Panduan Inisiasi Sistem. Panduan ini dirancang secara khusus bagi Implementor dan Administrator yang bertugas menjalankan sistem untuk pertama kalinya (kondisi Database kosong). Proses inisiasi wajib dilakukan secara berurutan (*The Golden Sequence*) untuk memastikan integritas arsitektur akuntansi dan validitas sinkronisasi antar-cabang.</p>
+
+    <div class="warning-box">
+        ⚠️ <strong>PERHATIAN:</strong> Kesalahan urutan pada fase setup awal dapat mengakibatkan transaksi ditolak oleh sistem. Pastikan untuk tidak melewati satu langkah pun.
+    </div>
+
+    <h2>FASE 1: Identifikasi Node (The Origin)</h2>
+    <p>Sistem ini beroperasi pada topologi Terdesentralisasi (*Offline-to-Online*). Sebelum menu lain dapat diakses, aplikasi harus menyadari jati dirinya di dalam jaringan.</p>
+    
+    <div class="step-box">
+        <h3><span class="step-number">1</span> Deklarasi Identitas Pusat / Cabang</h3>
+        <p>Saat aplikasi pertama kali dibuka, layar akan terkunci pada menu <strong>Node Setup</strong>. Anda wajib menentukan peran aplikasi ini.</p>
+        <ul>
+            <li><strong>Mode Pusat (Global):</strong> Aplikasi yang bertugas menerima dan menghimpun seluruh data.</li>
+            <li><strong>Mode Cabang (Local):</strong> Aplikasi operasional di lapangan.</li>
+            <li><strong>Kode Alfanumerik Prefix (Krusial):</strong> Masukkan tepat 3 karakter huruf kapital atau angka (Misal: <code>HQ1</code>, <code>SBY</code>, <code>JKT</code>). Kode ini akan secara permanen terpatri pada setiap nomor dokumen yang diterbitkan oleh mesin ini (Contoh: Invoice otomatis memiliki awalan <code>INVSBY</code>). Hal ini mencegah tabrakan data mutlak antar cabang.</li>
+        </ul>
+    </div>
+
+    <h2>FASE 2: Pondasi Arsitektur Akuntansi</h2>
+    <p>Setelah Identitas terkunci, pintu aplikasi akan terbuka. Langkah selanjutnya adalah membangun tulang punggung akuntansi perusahaan.</p>
+
+    <div class="step-box">
+        <h3><span class="step-number">2</span> Import / Pembuatan Master COA</h3>
+        <p>Masuk ke menu <strong>Master Data &rarr; Chart of Accounts (COA)</strong>. Daftarkan seluruh nomor akun buku besar Anda. Ini wajib dilakukan pertama kali karena seluruh modul lain (Bank, Karyawan, Pajak) akan membutuhkan rujukan (*Foreign Key*) ke COA.</p>
+    </div>
+
+    <div class="step-box">
+        <h3><span class="step-number">3</span> Konfigurasi Pengaturan Sistem Utama (Default Accounts & Cutover)</h3>
+        <p>Masuk ke menu <strong>Settings &rarr; Pengaturan Akuntansi</strong>. Sistem membutuhkan panduan ke mana transaksi otomatis harus bermuara. Tentukan Pemetaan Akun Wajib seperti:</p>
+        <ul>
+            <li>Akun Laba Ditahan (*Retained Earnings*)</li>
+            <li>Akun Selisih Saldo (*Rounding/Adjustment*)</li>
+            <li>Akun Hutang Pajak Utama</li>
+            <li><strong>Tanggal Cutover Pembayaran Payroll (Krusial):</strong> Tetapkan tanggal awal implementasi sistem penggajian (misal: <code>2026-01-01</code>). Bersifat 1x isi selamanya dan <em>Dilarang Dimajukan</em> di masa depan agar hutang payroll tidak hilang dari daftar tagihan. Jika dibiarkan kosong, sistem sengaja memblokir modul pembayaran (*Fail-Closed* HTTP 409).</li>
+        </ul>
+    </div>
+
+    <h2>FASE 3: Aktivasi Finansial Berjalan</h2>
+    <p>Akuntansi berjalan di atas garis waktu. Sistem tidak akan mengizinkan transaksi apa pun jika gerbang waktu belum dibuka.</p>
+
+    <div class="step-box">
+        <h3><span class="step-number">4</span> Pembukaan Periode Fiskal</h3>
+        <p>Masuk ke menu <strong>Settings &rarr; Periode Fiskal</strong>. Buka (*Open*) bulan dan tahun berjalan saat ini. Tanpa periode yang terbuka, sistem akan memblokir setiap operasi penginputan uang.</p>
+    </div>
+
+    <div class="step-box">
+        <h3><span class="step-number">5</span> Injeksi Saldo Awal (Opening Balance)</h3>
+        <p>Jika perusahaan Anda bukan entitas baru (sudah berjalan sebelumnya), masukkan posisi keuangan bulan lalu melalui menu <strong>Jurnal Saldo Awal</strong>. Pastikan total aktiva dan pasiva berstatus *Balance* (Nol).</p>
+    </div>
+
+    <h2>FASE 4: Registrasi Modul Operasional</h2>
+    <p>Fase terakhir adalah mendaftarkan alat dan subjek operasional harian.</p>
+
+    <div class="step-box">
+        <h3><span class="step-number">6</span> Registrasi Rekening Bank Perusahaan</h3>
+        <p>Masuk ke menu <strong>Banking &rarr; Rekening Bank</strong>. Daftarkan nomor rekening riil yang digunakan oleh cabang/pusat. Pastikan setiap rekening diikat pada COA Kas/Bank yang tepat.</p>
+    </div>
+
+    <div class="step-box">
+        <h3><span class="step-number">7</span> Setup Parameter Pajak (PTKP & Brackets)</h3>
+        <p>Masuk ke menu <strong>Settings &rarr; Konfigurasi Pajak</strong>. Sesuaikan lapisan pajak (*Tax Brackets*) dan PTKP agar perhitungan *Payroll* berjalan akurat.</p>
+    </div>
+
+    <div class="step-box">
+        <h3><span class="step-number">8</span> Registrasi Master Data Entitas</h3>
+        <p>Daftarkan entitas pendukung transaksi melalui menu <strong>Master Data</strong>:</p>
+        <ul>
+            <li>Data Vendor (Pemasok)</li>
+            <li>Data Customer (Klien)</li>
+            <li>Data Cost Center (Proyek)</li>
+            <li>Data Karyawan & Pekerja Lapangan</li>
+        </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="infographic">
+        <h3 class="info-title">INFOGRAFIS: THE GOLDEN SEQUENCE</h3>
+        <div class="flow-container">
+            
+            <div class="flow-step">
+                <h4>1. DEKLARASI NODE</h4>
+                <p>Tentukan Pusat/Cabang & Set Kode Cabang (3 Digit)</p>
+            </div>
+            
+            <div class="flow-arrow"></div>
+            
+            <div class="flow-step">
+                <h4>2. MASTER COA</h4>
+                <p>Susun kerangka akun (*Chart of Accounts*)</p>
+            </div>
+
+            <div class="flow-arrow"></div>
+
+            <div class="flow-step">
+                <h4>3. SETTINGS & DEFAULT ACCOUNTS</h4>
+                <p>Tautkan Akun Laba Ditahan & Akun Esensial Lainnya</p>
+            </div>
+
+            <div class="flow-arrow"></div>
+
+            <div class="flow-step">
+                <h4>4. BUKA PERIODE FISKAL</h4>
+                <p>Buka gembok bulan dan tahun berjalan</p>
+            </div>
+
+            <div class="flow-arrow"></div>
+
+            <div class="flow-step">
+                <h4>5. SALDO AWAL (OPENING BALANCE)</h4>
+                <p>Masukkan neraca historis masa lalu (Wajib Balance)</p>
+            </div>
+
+            <div class="flow-arrow"></div>
+
+            <div class="flow-step">
+                <h4>6. REKENING BANK & PAJAK</h4>
+                <p>Daftarkan rekening bank operasional & Set struktur PPh</p>
+            </div>
+
+            <div class="flow-arrow"></div>
+
+            <div class="flow-step">
+                <h4>7. MASTER DATA ENTITAS</h4>
+                <p>Input Karyawan, Vendor, Customer, dan Cost Center</p>
+            </div>
+
+            <div class="flow-arrow" style="background: transparent; height: 10px;"></div>
+
+            <div class="flow-step" style="background: var(--accent); border-color: white;">
+                <h4 style="color: white; font-weight: bold;">✅ SISTEM SIAP DIGUNAKAN</h4>
+                <p style="color: white; font-weight: 500;">Transaksi operasional kini dapat dijalankan dengan aman.</p>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

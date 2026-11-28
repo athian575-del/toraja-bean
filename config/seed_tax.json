@@ -1,0 +1,310 @@
+{
+  "tax_jenis": [
+    {
+      "kode": "PPN",
+      "label": "PPN",
+      "requires_pkp": 1
+    },
+    {
+      "kode": "PPH",
+      "label": "PPh",
+      "requires_pkp": 0
+    },
+    {
+      "kode": "BPJS",
+      "label": "BPJS",
+      "requires_pkp": 0
+    },
+    {
+      "kode": "PB1",
+      "label": "PB1 (Pajak Restoran/Daerah)",
+      "requires_pkp": 0
+    }
+  ],
+  "tax_rates": [
+    {
+      "kode": "PB1-10",
+      "nama": "PB1 Restoran 10%",
+      "jenis": "PB1",
+      "tarif_bp": 1000,
+      "berlaku_mulai": "2024-01-01"
+    },
+    {
+      "kode": "PPH4A2-KONSTR-KECIL",
+      "nama": "PPh 4(2) Konstruksi Kualifikasi Kecil (SBU) 1.75%",
+      "jenis": "PPH",
+      "tarif_bp": 175,
+      "berlaku_mulai": "2024-01-01"
+    },
+    {
+      "kode": "PPH4A2-KONSTR-NON",
+      "nama": "PPh 4(2) Konstruksi Non-Kualifikasi 4.00%",
+      "jenis": "PPH",
+      "tarif_bp": 400,
+      "berlaku_mulai": "2024-01-01"
+    },
+    {
+      "kode": "PPN",
+      "nama": "PPN 11%",
+      "jenis": "PPN",
+      "tarif_bp": 1100,
+      "berlaku_mulai": "2022-04-01"
+    },
+    {
+      "kode": "PPH21-VENDOR",
+      "nama": "PPh 21 Vendor / Tenaga Ahli 5%",
+      "jenis": "PPH",
+      "tarif_bp": 500,
+      "berlaku_mulai": "2024-01-01"
+    },
+    {
+      "kode": "PPH21_NON_NPWP_FACTOR",
+      "nama": "Penalti PPh 21 Non-NPWP (Faktor 1.2x)",
+      "jenis": "PPH",
+      "tarif_bp": 12000,
+      "berlaku_mulai": "2024-01-01"
+    },
+    {
+      "kode": "BPJS_KES",
+      "nama": "BPJS Kesehatan Employee 1%",
+      "jenis": "BPJS",
+      "tarif_bp": 100,
+      "berlaku_mulai": "2020-07-14"
+    },
+    {
+      "kode": "BPJS_KES_ER",
+      "nama": "BPJS Kesehatan Employer 4%",
+      "jenis": "BPJS",
+      "tarif_bp": 400,
+      "berlaku_mulai": "2020-07-14"
+    },
+    {
+      "kode": "BPJS_KES_CAP",
+      "nama": "Batas Maksimal Upah BPJS Kesehatan",
+      "jenis": "BPJS",
+      "tarif_bp": 1200000000,
+      "berlaku_mulai": "2020-07-14"
+    },
+    {
+      "kode": "BPJS_TK_JHT",
+      "nama": "BPJS TK JHT Employee 2%",
+      "jenis": "BPJS",
+      "tarif_bp": 200,
+      "berlaku_mulai": "2015-07-01"
+    },
+    {
+      "kode": "BPJS_TK_JHT_ER",
+      "nama": "BPJS TK JHT Employer 3.7%",
+      "jenis": "BPJS",
+      "tarif_bp": 370,
+      "berlaku_mulai": "2015-07-01"
+    },
+    {
+      "kode": "BPJS_TK_JP",
+      "nama": "BPJS TK JP Employee 1%",
+      "jenis": "BPJS",
+      "tarif_bp": 100,
+      "berlaku_mulai": "2015-07-01"
+    },
+    {
+      "kode": "BPJS_TK_JP_ER",
+      "nama": "BPJS TK JP Employer 2% (PP 46/2015)",
+      "jenis": "BPJS",
+      "tarif_bp": 200,
+      "berlaku_mulai": "2015-07-01"
+    },
+    {
+      "kode": "BPJS_TK_JP_CAP",
+      "nama": "Batas Maksimal Upah BPJS TK (Jaminan Pensiun)",
+      "jenis": "BPJS",
+      "tarif_bp": 1004230000,
+      "berlaku_mulai": "2024-01-01"
+    },
+    {
+      "kode": "BPJS_TK_JKK_ER_1",
+      "nama": "BPJS TK JKK Employer Tingkat I 0.24% (PP 44/2015 — Risiko Sangat Rendah)",
+      "jenis": "BPJS",
+      "tarif_bp": 24,
+      "berlaku_mulai": "2015-07-01"
+    },
+    {
+      "kode": "BPJS_TK_JKK_ER_2",
+      "nama": "BPJS TK JKK Employer Tingkat II 0.54% (PP 44/2015 — Risiko Rendah)",
+      "jenis": "BPJS",
+      "tarif_bp": 54,
+      "berlaku_mulai": "2015-07-01"
+    },
+    {
+      "kode": "BPJS_TK_JKK_ER_3",
+      "nama": "BPJS TK JKK Employer Tingkat III 0.89% (PP 44/2015 — Risiko Sedang)",
+      "jenis": "BPJS",
+      "tarif_bp": 89,
+      "berlaku_mulai": "2015-07-01"
+    },
+    {
+      "kode": "BPJS_TK_JKK_ER_4",
+      "nama": "BPJS TK JKK Employer Tingkat IV 1.27% (PP 44/2015 — Risiko Tinggi)",
+      "jenis": "BPJS",
+      "tarif_bp": 127,
+      "berlaku_mulai": "2015-07-01"
+    },
+    {
+      "kode": "BPJS_TK_JKK_ER_5",
+      "nama": "BPJS TK JKK Employer Tingkat V 1.74% (PP 44/2015 — Risiko Sangat Tinggi)",
+      "jenis": "BPJS",
+      "tarif_bp": 174,
+      "berlaku_mulai": "2015-07-01"
+    },
+    {
+      "kode": "BPJS_TK_JKM_ER",
+      "nama": "BPJS TK JKM Employer 0.3%",
+      "jenis": "BPJS",
+      "tarif_bp": 30,
+      "berlaku_mulai": "2015-07-01"
+    },
+    {
+      "kode": "PPH21_BIAYA_JABATAN_RATE",
+      "nama": "Biaya Jabatan PPh 21 (5%)",
+      "jenis": "PPH",
+      "tarif_bp": 500,
+      "berlaku_mulai": "2008-01-01"
+    },
+    {
+      "kode": "PPH21_BIAYA_JABATAN_CAP",
+      "nama": "Batas Maksimal Biaya Jabatan PPh 21 / Bulan",
+      "jenis": "PPH",
+      "tarif_bp": 50000000,
+      "berlaku_mulai": "2008-01-01"
+    },
+    {
+      "kode": "PPH21_PKP_FLOOR",
+      "nama": "Batas Pembulatan PKP ke Bawah (Rp 1.000)",
+      "jenis": "PPH",
+      "tarif_bp": 100000,
+      "berlaku_mulai": "2008-01-01"
+    },
+    {
+      "kode": "PPH21_TER_HARIAN_MIN",
+      "nama": "Batas Bawah TER Harian Bebas Pajak (Rp 450.000)",
+      "jenis": "PPH",
+      "tarif_bp": 45000000,
+      "berlaku_mulai": "2024-01-01"
+    },
+    {
+      "kode": "PPH21_TER_HARIAN_MAX",
+      "nama": "Batas Atas TER Harian (Rp 2.500.000)",
+      "jenis": "PPH",
+      "tarif_bp": 250000000,
+      "berlaku_mulai": "2024-01-01"
+    },
+    {
+      "kode": "PPH21_UPAH_BULANAN_MAX",
+      "nama": "Batas Akumulasi Upah Harian Sebulan (Rp 10.000.000)",
+      "jenis": "PPH",
+      "tarif_bp": 1000000000,
+      "berlaku_mulai": "2024-01-01"
+    },
+    {
+      "kode": "PPH_FINAL_UMKM",
+      "nama": "PPh Final UMKM PP 23/2018 (0.5%)",
+      "jenis": "PPH",
+      "tarif_bp": 50,
+      "berlaku_mulai": "2018-07-01"
+    },
+    {
+      "kode": "PPH21_DPP_HARIAN_RATE",
+      "nama": "DPP PPh 21 Upah Harian Di Atas Ambang (50%)",
+      "jenis": "PPH",
+      "tarif_bp": 5000,
+      "berlaku_mulai": "2024-01-01"
+    },
+    {
+      "kode": "PPH_UMKM_PRIBADI_THRESHOLD",
+      "nama": "Ambang Batas Omzet Bebas PPh UMKM Pribadi PP 55/2022 (Rp 500.000.000)",
+      "jenis": "PPH",
+      "tarif_bp": 50000000000,
+      "berlaku_mulai": "2022-01-01"
+    },
+    {
+      "kode": "PPH_UMKM_PLAFON_OMZET",
+      "nama": "Plafon Maksimal Omzet Tahunan UMKM PP 55/2022 (Rp 4.800.000.000)",
+      "jenis": "PPH",
+      "tarif_bp": 480000000000,
+      "berlaku_mulai": "2018-07-01"
+    }
+  ],
+  "tax_ptkp": [
+    {
+      "kode": "TK/0",
+      "label": "Tidak Kawin, 0 Tanggungan",
+      "nominal": 5400000000
+    },
+    {
+      "kode": "TK/1",
+      "label": "Tidak Kawin, 1 Tanggungan",
+      "nominal": 5850000000
+    },
+    {
+      "kode": "TK/2",
+      "label": "Tidak Kawin, 2 Tanggungan",
+      "nominal": 6300000000
+    },
+    {
+      "kode": "TK/3",
+      "label": "Tidak Kawin, 3 Tanggungan",
+      "nominal": 6750000000
+    },
+    {
+      "kode": "K/0",
+      "label": "Kawin, 0 Tanggungan",
+      "nominal": 5850000000
+    },
+    {
+      "kode": "K/1",
+      "label": "Kawin, 1 Tanggungan",
+      "nominal": 6300000000
+    },
+    {
+      "kode": "K/2",
+      "label": "Kawin, 2 Tanggungan",
+      "nominal": 6750000000
+    },
+    {
+      "kode": "K/3",
+      "label": "Kawin, 3 Tanggungan",
+      "nominal": 7200000000
+    }
+  ],
+  "tax_brackets": [
+    {
+      "label": "Lapis 1",
+      "threshold_min": 0,
+      "threshold_max": 6000000000,
+      "rate_bp": 500
+    },
+    {
+      "label": "Lapis 2",
+      "threshold_min": 6000000000,
+      "threshold_max": 25000000000,
+      "rate_bp": 1500
+    },
+    {
+      "label": "Lapis 3",
+      "threshold_min": 25000000000,
+      "threshold_max": 50000000000,
+      "rate_bp": 2500
+    },
+    {
+      "label": "Lapis 4",
+      "threshold_min": 50000000000,
+      "threshold_max": 500000000000,
+      "rate_bp": 3000
+    },
+    {
+      "label": "Lapis 5",
+      "threshold_min": 500000000000,
+      "threshold_max": 0,
+      "rate_bp": 3500
+    }
+  ]
+}

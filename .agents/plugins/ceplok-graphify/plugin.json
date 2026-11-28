@@ -1,0 +1,6 @@
+{
+  "name": "ceplok-graphify",
+  "displayName": "Graphify (Workspace)",
+  "description": "Local Graphify knowledge-graph MCP server scoped to this workspace.",
+  "version": "1.0.0"
+}

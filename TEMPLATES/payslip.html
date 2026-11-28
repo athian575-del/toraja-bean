@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Slip {{ slip_type if slip_type is defined and slip_type else (slips[0].slip_type if slips is defined and slips else 'GAJI') }}</title>
+    <style>
+        @page {
+            size: A5 landscape;
+            margin: 15mm;
+        }
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 10pt;
+            color: #1a1a1a;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+        .container {
+            width: 100%;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #1a1a1a;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .header h1 {
+            font-size: 16pt;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .header p {
+            font-size: 9pt;
+            margin: 0;
+            color: #4a4a4a;
+        }
+        .info-table {
+            width: 100%;
+            margin-bottom: 15px;
+            border-collapse: collapse;
+        }
+        .info-table td {
+            padding: 3px 0;
+            vertical-align: top;
+        }
+        .info-label {
+            font-weight: bold;
+            width: 120px;
+        }
+        .info-colon {
+            width: 10px;
+        }
+        .details-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        .details-table th, .details-table td {
+            border: 1px solid #d1d5db;
+            padding: 6px 10px;
+        }
+        .details-table th {
+            background-color: #f3f4f6;
+            font-weight: bold;
+            text-align: left;
+            text-transform: uppercase;
+            font-size: 9pt;
+        }
+        .details-table td.amount {
+            text-align: right;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+        }
+        .total-row th, .total-row td {
+            background-color: #e5e7eb;
+            font-weight: bold;
+            font-size: 11pt;
+        }
+        .terbilang-box {
+            background-color: #f8fafc;
+            border: 1px dashed #94a3b8;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-style: italic;
+            font-size: 9pt;
+        }
+        .signatures {
+            width: 100%;
+            margin-top: 30px;
+            page-break-inside: avoid;
+        }
+        .signatures td {
+            width: 33.33%;
+            text-align: center;
+            vertical-align: bottom;
+            height: 80px;
+        }
+        .sig-line {
+            border-top: 1px solid #1a1a1a;
+            width: 80%;
+            margin: 0 auto;
+            padding-top: 5px;
+            font-weight: bold;
+        }
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 80pt;
+            color: rgba(200, 0, 0, 0.15);
+            font-weight: bold;
+            z-index: -1;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    {% for slip in slips %}
+    <div class="container" {% if not loop.last %}style="page-break-after: always;"{% endif %}>
+        {% if watermark %}
+        <div class="watermark">{{ watermark }}</div>
+        {% endif %}
+        <div class="header">
+            <h1>SLIP {{ slip.slip_type }}</h1>
+            <p>No. Dokumen: <strong>{{ slip.doc_no }}</strong> | Periode: <strong>{{ slip.period }}</strong></p>
+        </div>
+
+        <table class="info-table">
+            <tr>
+                <td class="info-label">Nama / NIK</td>
+                <td class="info-colon">:</td>
+                <td><strong>{{ slip.name }}</strong> {% if slip.nik %}({{ slip.nik }}){% endif %}</td>
+                <td class="info-label">Tanggal</td>
+                <td class="info-colon">:</td>
+                <td>{{ slip.date }}</td>
+            </tr>
+            <tr>
+                <td class="info-label">Jabatan / Divisi</td>
+                <td class="info-colon">:</td>
+                <td>{{ slip.role }}</td>
+                <td class="info-label">Status</td>
+                <td class="info-colon">:</td>
+                <td><strong>{{ slip.status }}</strong></td>
+            </tr>
+        </table>
+
+        <table class="details-table">
+            <thead>
+                <tr>
+                    <th>Deskripsi Penerimaan / Potongan</th>
+                    <th style="width: 150px; text-align: right;">Nominal (Rp)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in slip['items'] %}
+                <tr>
+                    <td>{{ item.description }}</td>
+                    <td class="amount">{{ '{:,.0f}'.format(item.amount).replace(',', '.') }}</td>
+                </tr>
+                {% endfor %}
+                <tr class="total-row">
+                    <td style="text-align: right;">TOTAL DITERIMA (TAKE HOME PAY)</td>
+                    <td class="amount">{{ '{:,.0f}'.format(slip.total).replace(',', '.') }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="terbilang-box">
+            <strong>Terbilang:</strong> <em>{{ slip.terbilang }} Rupiah</em>
+        </div>
+
+        <table class="signatures">
+            <tr>
+                <td>
+                    <div class="sig-line">Penerima</div>
+                </td>
+                <td></td>
+                <td>
+                    <div class="sig-line">Dibuat Oleh</div>
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% endfor %}
+</body>
+</html>

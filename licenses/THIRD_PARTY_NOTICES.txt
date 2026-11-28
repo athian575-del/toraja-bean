@@ -1,0 +1,78 @@
+================================================================================
+THIRD PARTY SOFTWARE NOTICES AND INFORMATION
+Aplikasi: Lima Telor Ceplok - Comfort Lunch (Coffee Audit)
+================================================================================
+
+Aplikasi ini memuat perangkat lunak pihak ketiga berikut. Seluruh lisensi
+bersifat permisif (MIT / BSD / Apache-2.0 / PSF / LGPL) dan mengizinkan
+distribusi komersial closed-source, dengan kewajiban menyertakan notis
+dan teks lisensi seperti pada folder "licenses" di sebelah file ini.
+
+--------------------------------------------------------------------------------
+RUNTIME & KOMPILATOR
+--------------------------------------------------------------------------------
+- Python (runtime, di-bundle standalone)     : Python Software Foundation License v2
+- Nuitka (kompiler, hanya build-time)        : Apache License 2.0
+- Tcl/Tk + Tkinter (GUI)                     : Tcl/Tk License (BSD-style)
+- Microsoft Edge WebView2 Runtime (bila dibutuhkan pywebview):
+  memakai runtime sistem yang sudah tersedia pada Windows 10/11
+  (lisensi Microsoft; tidak didistribusikan ulang dalam installer)
+
+--------------------------------------------------------------------------------
+LIBRARY PYTHON (requirements.txt)
+--------------------------------------------------------------------------------
+- FastAPI            : MIT License
+- Uvicorn            : BSD 3-Clause License
+- openpyxl           : MIT License
+- python-multipart   : Apache License 2.0
+- pywebview          : BSD 3-Clause License
+- Jinja2             : BSD 3-Clause License
+- xhtml2pdf          : Apache License 2.0
+- WeasyPrint         : BSD 3-Clause License
+- Pillow             : HPND / MIT-CMU License
+- pycparser (cffi)   : MIT License
+- dependensi transitif lainnya (reportlab, html5lib, tinycss2, cssselect2,
+  pydyf, fonttools, brotli, zopfli, pyhanko, anyio, starlette, pydantic,
+  click, h11, idna, sniffio, certifi, typing-extensions, ds-store, mac-alias,
+  svglib, lxml, webencoders) : MIT / BSD / Apache-2.0 / zlib (permisif)
+
+--------------------------------------------------------------------------------
+DLL NATIVE BAWAAN WEASYPRINT (MSYS2 / GTK) - LGPL
+--------------------------------------------------------------------------------
+WeasyPrint pada Windows memakai DLL native yang di-link secara DINAMIS:
+libglib, libpango, libcairo, libgdk-pixbuf (GNU LGPL 2.1 atau lebih baru),
+serta libfreetype (FreeType License / GPLv2, dipilih FTL), libfontconfig
+(MIT), libharfbuzz (MIT-style), libexpat (MIT), libpng (libpng license),
+zlib (zlib license), libintl/gettext (GPL/LGPL, runtime saja).
+
+Lisensi LGPL untuk komponen-komponen tersebut tidak membatasi lisensi
+aplikasi ini karena linkage bersifat dinamis. Sumber code tersedia publik
+di situs proyek masing-masing dan di https://gitlab.gnome.org/GNOME serta
+https://www.freedesktop.org. Teks ringkasan lisensi: LGPL-2.1-NOTICE.txt
+
+--------------------------------------------------------------------------------
+FRONTEND (frontend-v2 - hasil build production disertakan dalam distribusi)
+--------------------------------------------------------------------------------
+- React, ReactDOM                     : MIT License (Meta Platforms, Inc.)
+- react-router-dom                    : MIT License (Remix Software Inc.)
+- recharts                            : MIT License
+- react-colorful                      : MIT License
+- tailwindcss, @tailwindcss/vite      : MIT License
+- Dexie                               : Apache License 2.0 (Dexie.js / davidfahlander)
+- Vite, plugin React, ESLint (build-time saja): MIT License
+
+--------------------------------------------------------------------------------
+ALAT BUILD (tidak didistribusikan ke end-user)
+--------------------------------------------------------------------------------
+- Node.js runtime (build frontend)    : MIT License
+- npm dependencies (devDependencies)  : MIT / ISC
+- pytest (development saja)           : MIT License
+
+--------------------------------------------------------------------------------
+KETENTUAN
+--------------------------------------------------------------------------------
+Perangkat lunak pihak ketiga disediakan "SEBAGAIMANA ADANYA" tanpa jaminan
+apa pun. Teks lengkap lisensi masing-masing tersedia pada folder "licenses"
+yang disertakan dalam distribusi ini. Notis hak cipta dan izin yang terkandung
+di dalamnya wajib dipertahankan.
+================================================================================

@@ -1,0 +1,123 @@
+# AUDIT_SPEC.md — Spesifikasi Aturan Bisnis & Pajak (Tanpa Hardcode COA)
+
+> **INSTRUKSI WAJIB UNTUK GEMINI 3.8:**
+> 1. **Sumber COA Tunggal:** Dilarang mengarang kode atau nama akun. Baca daftar COA asli langsung dari sumber COA proyek ini (tabel Master COA di database / file acuan COA yang ditunjuk user).
+> 2. **Resolusi Peran Akun:** Sebelum mengaudit modul transaksi, petakan terlebih dahulu setiap label `{{PERAN_AKUN}}` di dokumen ini ke akun asli milik user, lalu minta konfirmasi user jika ada peran yang tidak ditemukan atau ambigu.
+> 3. **Dilarang Berasumsi:** Jika logika di kode bertentangan dengan matriks di bawah ini atau tidak ditemukan, laporkan sebagai `PELANGGARAN SPEC` atau `TIDAK DITEMUKAN`.
+
+---
+
+## 1. Aturan Dasar Integritas Data & Akuntansi
+
+* **Pembacaan Konfigurasi Dinamis:** Semua modul (Bank, Jual Beli, Inventory, RAB, Laporan) wajib membaca status bentuk usaha dan pajak dari tabel pengaturan sistem di database saat transaksi diproses. Dilarang menaruh tarif pajak atau kode akun secara *hardcode* di frontend maupun backend.
+* **Keseimbangan Jurnal (Double-Entry):** Setiap jurnal otomatis wajib memenuhi `SUM(debit) == SUM(credit)`. Simpan transaksi dan jurnal wajib dalam satu transaksi database yang utuh (*atomic*). Jika jurnal gagal terbentuk, penyimpanan transaksi harus dibatalkan (*rollback*).
+* **Presisi Nilai Uang:** Perhitungan dan penyimpanan nominal uang wajib bebas galat pembulatan (*floating-point*), menggunakan tipe eksak (`NUMERIC` atau integer satuan terkecil sesuai skema database).
+* **Jejak Audit (Non-Destructive):** Transaksi dan jurnal yang sudah diposting dilarang diubah nominal/akunnya secara langsung (`UPDATE`) atau dihapus (`DELETE`). Koreksi wajib melalui jurnal pembalik (*void/reversal*).
+
+---
+
+## 2. Matriks Bentuk Usaha (`BADAN_HUKUM` vs `UMKM_PRIBADI`)
+
+Pengaturan ini dibaca dari profil perusahaan dan mengendalikan perlakuan ekuitas serta batas PPh Final UMKM.
+
+| Aspek Akuntansi | `BADAN_HUKUM` (PT / CV) | `UMKM_PRIBADI` (Perorangan) | Aturan Audit Kode |
+| :--- | :--- | :--- | :--- |
+| **Akun Modal Utama** | Menggunakan `{{COA_MODAL_BADAN_HUKUM}}` | Menggunakan `{{COA_MODAL_PRIBADI}}` | Modul Ekuitas & Neraca wajib mengikuti setting bentuk usaha aktif. |
+| **Penarikan Dana oleh Pemilik** | Masuk ke `{{COA_DIVIDEN}}` atau `{{COA_UTANG_PEMEGANG_SAHAM}}` | Masuk ke `{{COA_PRIVE}}` | Pengeluaran untuk pemilik di Modul Bank dilarang masuk ke akun Beban Operasional. |
+| **Tutup Buku Laba Rugi** | Laba bersih tahun berjalan dipindah ke `{{COA_LABA_DITAHAN}}` | Laba bersih tahun berjalan digabung ke `{{COA_MODAL_PRIBADI}}` | Cek fungsi tutup buku dan perhitungan ekuitas di laporan. |
+| **Batas Omzet PPh Final 0,5%** | Berlaku sesuai batas waktu badan usaha (PT/CV) sejak terdaftar sebelum wajib tarif umum. | **Omzet kumulatif s.d. Rp 500.000.000/tahun pajak bebas PPh Final (0%).** | Sistem wajib mengecek akumulasi omzet tahun berjalan sebelum memotong/menghitung PPh Final 0,5%. |
+
+---
+
+## 3. Matriks Status PPN (`PKP` vs `NON_PKP`)
+
+Pengaturan ini berdiri independen di luar `BADAN_HUKUM` maupun `UMKM_PRIBADI`.
+
+| Kejadian Transaksi | Status: `PKP` | Status: `NON_PKP` | Aturan Validasi Kode |
+| :--- | :--- | :--- | :--- |
+| **Penjualan Barang / Jasa** | • Menghitung PPN Keluaran (`[Tarif aktif di DB] x DPP`).<br>• Jurnal Kredit: `{{COA_PPN_KELUARAN}}`. | • **PPN wajib = 0.**<br>• Dilarang membentuk baris jurnal `{{COA_PPN_KELUARAN}}`. | UI harus mengunci/menyembunyikan PPN saat `NON_PKP`, dan backend wajib menolak payload jika nominal PPN > 0. |
+| **Pembelian Stok / Inventory** | • Jika transaksi kena PPN: PPN dipisah ke Debit `{{COA_PPN_MASUKAN}}`.<br>• Nilai persediaan dicatat sebesar DPP (tanpa PPN). | • **PPN tidak boleh dipisah.**<br>• Nilai PPN pembelian langsung digabung menambah **Harga Pokok Persediaan (HPP / Nilai Stok)**. | Cek perhitungan *unit cost* di Modul Inventory: saat `NON_PKP`, valuasi stok harus sudah termasuk unsur PPN beli. |
+| **Pembelian Aset / Beban Ops** | • PPN masuk ke Debit `{{COA_PPN_MASUKAN}}` (sesuai aturan pengkreditan pajak). | • Nilai PPN digabung langsung ke nilai perolehan Aset atau akun Beban terkait. | Saat `NON_PKP`, saldo akun `{{COA_PPN_MASUKAN}}` tidak boleh bertambah dari transaksi mana pun. |
+
+---
+
+## 4. Matriks Aturan PPh (Independen per Jenis Pajak & Transaksi)
+
+Pengaturan PPh aktif berdasarkan konfigurasi pajak di sistem dan jenis objek transaksi.
+
+| Jenis PPh | Kapan Berlaku | Dasar Pengenaan | Mapping Peran Akun |
+| :--- | :--- | :--- | :--- |
+| **PPh Final UMKM (0,5%)** | Toggle `PPh Final` aktif & omzet melewati batas bebas pajak (untuk UMKM Pribadi). | `0,5% x Omzet Bruto` (di luar PPN). | **Debit:** `{{COA_BEBAN_PPH_FINAL}}`<br>**Kredit:** `{{COA_UTANG_PPH_FINAL}}` *(atau `{{COA_KAS_BANK}}` jika langsung setor)* |
+| **PPh Pasal 23** | Transaksi jasa/sewa yang menjadi objek PPh 23. | `[Tarif PPh 23 di DB] x DPP Jasa` (di luar PPN). | **1. Kita memotong vendor:** Kredit `{{COA_UTANG_PPH_23}}` (mengurangi kas bayar).<br>**2. Kita dipotong pelanggan:** Debit `{{COA_UANG_MUKA_PPH_23}}` (mengurangi kas diterima). |
+| **PPh Pasal 4(2) Final** | Transaksi sewa tanah/bangunan atau jasa konstruksi sesuai setting. | `[Tarif PPh 4(2) di DB] x DPP` (di luar PPN). | **1. Kita memotong vendor:** Kredit `{{COA_UTANG_PPH_4_2}}`.<br>**2. Kita dipotong pelanggan:** Debit `{{COA_BEBAN_PPH_4_2}}`. |
+| **PPh Pasal 21** | Pembayaran gaji, upah harian/lepas, atau imbalan tenaga ahli. | Sesuai skema tarif PPh 21 aktif di tabel setting pajak. | **Kredit:** `{{COA_UTANG_PPH_21}}` saat pengakuan beban gaji/upah. |
+
+---
+
+## 5. Peta Logika Jurnal Otomatis per Modul
+
+Gemini 3.8 wajib memverifikasi bahwa setiap fungsi pembuat jurnal otomatis memanggil akun yang sesuai dengan peran di bawah ini:
+
+| Modul & Kejadian | Peran Akun Debit Wajib | Peran Akun Kredit Wajib | Syarat Validasi Tambahan |
+| :--- | :--- | :--- | :--- |
+| **Jual Beli — Penjualan Tunai** | `{{COA_KAS_BANK}}`<br>*(+ `{{COA_UANG_MUKA_PPH}}` jika dipotong)* | `{{COA_PENDAPATAN_USAHA}}`<br>*(+ `{{COA_PPN_KELUARAN}}` jika PKP)* | Jika item adalah barang stok, wajib membentuk jurnal HPP: Debit `{{COA_HPP}}`, Kredit `{{COA_PERSEDIAAN}}`. |
+| **Jual Beli — Penjualan Kredit** | `{{COA_PIUTANG_USAHA}}` | `{{COA_PENDAPATAN_USAHA}}`<br>*(+ `{{COA_PPN_KELUARAN}}` jika PKP)* | Dilarang menyentuh `{{COA_KAS_BANK}}` sebelum ada transaksi pelunasan piutang. |
+| **Jual Beli — Pembelian Stok Kredit** | `{{COA_PERSEDIAAN}}`<br>*(+ `{{COA_PPN_MASUKAN}}` jika PKP)* | `{{COA_UTANG_USAHA}}`<br>*(+ `{{COA_UTANG_PPH}}` jika objek potong)* | Nilai Debit `{{COA_PERSEDIAAN}}` wajib identik dengan penambahan nilai rupiah stok di tabel Inventory. |
+| **Bank — Pengeluaran Operasional** | `{{COA_BEBAN_TERKAIT}}` | `{{COA_KAS_BANK}}` | Kategori beban lapangan tanpa faktur resmi wajib mengarah ke akun khusus beban proyek sesuai COA manual user. |
+| **Bank — Transfer Antar Rekening** | `{{COA_BANK_TUJUAN}}` | `{{COA_BANK_ASAL}}` | Dilarang menyentuh akun Pendapatan atau Beban. |
+| **Inventory — Penyesuaian / Opname** | `{{COA_BEBAN_SELISIH_STOK}}` *(jika kurang)* | `{{COA_PERSEDIAAN}}` *(jika kurang)* | Dibalik posisinya jika stok fisik lebih besar dari sistem. |
+| **RAB — Buat / Revisi Anggaran** | **TIDAK ADA JURNAL** | **TIDAK ADA JURNAL** | RAB hanya mencatat/memotong pagu anggaran, dilarang keras menulis ke tabel jurnal akuntansi. |
+
+---
+
+## 6. Hasil Pemetaan COA Aktual (Diisi oleh Gemini 3.8 dari Sistem User)
+
+> *Kosongkan bagian ini saat pertama kali dibuat. Minta Gemini 3.8 membaca Master COA asli Anda untuk mengisi tabel pemetaan ini terlebih dahulu.*
+
+| Label Peran di Spec | Kode Akun Aktual (dari DB/File User) | Nama Akun Aktual | Status Validasi User |
+| :--- | :--- | :--- | :--- |
+| `{{COA_KAS_BANK}}` | *(Menunggu pembacaan COA aktual)* | - | - |
+| `{{COA_PIUTANG_USAHA}}` | *(Menunggu pembacaan COA aktual)* | - | - |
+| `{{COA_PERSEDIAAN}}` | *(Menunggu pembacaan COA aktual)* | - | - |
+| `{{COA_PPN_MASUKAN}}` | *(Menunggu pembacaan COA aktual)* | - | - |
+| `{{COA_UANG_MUKA_PPH_23}}` | *(Menunggu pembacaan COA aktual)* | - | - |
+| `{{COA_UTANG_USAHA}}` | *(Menunggu pembacaan COA aktual)* | - | - |
+| `{{COA_PPN_KELUARAN}}` | *(Menunggu pembacaan COA aktual)* | - | - |
+| `{{COA_UTANG_PPH_FINAL}}` | *(Menunggu pembacaan COA aktual)* | - | - |
+| `{{COA_UTANG_PPH_23}}` | *(Menunggu pembacaan COA aktual)* | - | - |
+| `{{COA_MODAL_BADAN_HUKUM}}` | *(Menunggu pembacaan COA aktual)* | - | - |
+| `{{COA_MODAL_PRIBADI}}` | *(Menunggu pembacaan COA aktual)* | - | - |
+| `{{COA_PRIVE}}` / `{{COA_DIVIDEN}}` | *(Menunggu pembacaan COA aktual)* | - | - |
+| `{{COA_PENDAPATAN_USAHA}}` | *(Menunggu pembacaan COA aktual)* | - | - |
+| `{{COA_HPP}}` | *(Menunggu pembacaan COA aktual)* | - | - |
+| `{{COA_BEBAN_PPH_FINAL}}` | *(Menunggu pembacaan COA aktual)* | - | - |
+
+
+
+
+
+
+## 6. Aturan Resolusi COA & Kepatuhan Taxonomy
+
+> **INSTRUKSI WAJIB UNTUK GEMINI 3.8:**
+> Daftar COA tidak ditulis di file ini untuk menghindari duplikasi. Kamu wajib membaca struktur COA beserta atribut **Taxonomy**-nya langsung dari sumber asli yang ditunjuk user, lalu memvalidasi 4 aturan kepatuhan berikut:
+
+1. **Larangan Posting ke Akun Induk (Header):**
+   Periksa semua query/fungsi jurnal otomatis. Pastikan hanya akun dengan status/taxonomy *Postable / Detail / Leaf* yang boleh menerima baris jurnal Debit/Kredit.
+2. **Pemilihan Akun Berbasis Taxonomy (Bukan Hardcode):**
+   Saat memetakan label `{{COA_...}}` di Bagian 2–5, cocokkan berdasarkan klasifikasi **Taxonomy** di COA user. Laporkan semua baris kode backend yang masih menembak kode akun/ID secara *hardcode* tanpa memvalidasi taxonomy-nya.
+3. **Validasi Saldo Normal & Kelompok Laporan:**
+   Pastikan taxonomy kelompok akun (Aset, Kewajiban, Ekuitas, Pendapatan, HPP, Beban) di COA selaras dengan posisi saldo normalnya dan cara Modul Laporan menarik data Neraca serta Laba Rugi.
+4. **Filter Taxonomy sesuai Bentuk Usaha & Pajak:**
+   - Jika sistem diset `NON_PKP`, akun dengan taxonomy PPN Masukan/Keluaran harus dikunci dari jurnal otomatis.
+   - Akun dengan taxonomy khusus `BADAN_HUKUM` tidak boleh terpakai saat sistem diset `UMKM_PRIBADI` (dan sebaliknya).
+
+# ATURAN SUMBER DATA (WAJIB PATUH - ZERO ASSUMPTION)
+
+1. **SUMBER DATA KONFIGURASI TUNGGAL ADALAH DATABASE PRODUCTION:**
+   - Master COA (beserta Taxonomy), Pengaturan Sistem (Badan Hukum vs UMKM Pribadi), Pengaturan Pajak (PKP vs Non-PKP, PPh), dan tabel mapping arah jurnal otomatis HANYA BOLEH dibaca dari isi tabel aktual di **Database Production PostgreSQL**.
+2. **DAFTAR BLACKLIST (HARAM DIBACA SEBAGAI ACUAN):**
+   - Dilarang keras membaca, merujuk, atau menyimpulkan aturan dari file *seeding* (`*seed*`), skrip *testing* (`*test*`), *fixtures*, atau dokumentasi lama. File-file tersebut adalah residu awal proyek dan BUKAN kontrak database production.
+3. **PEMISAHAN AUDIT DATA VS AUDIT LOGIKA KODE:**
+   - **Audit Data Konfigurasi:** Memastikan kode aplikasi menarik setting pajak, COA, dan arah jurnal langsung dari tabel DB Production (bukan dari konstanta hardcode/seeding).
+   - **Audit Logika & Alur Aplikasi:** Memeriksa bug penulisan kode di jalur `UI Form -> Endpoint FastAPI -> Query PostgreSQL` (field hilang saat save, salah rumus hitung, *over-engineering* yang memelintir data, atau gagal *rollback* saat jurnal tidak seimbang).

@@ -1,0 +1,42 @@
+{
+  "sync_bundles": [
+    {
+      "bundle_key": "LAPANGAN",
+      "nama": "Operasional Lapangan",
+      "tables": [
+        { "table_name": "cost_centers", "direction": "outbound" },
+        { "table_name": "workers", "direction": "outbound" },
+        { "table_name": "labor_groups", "direction": "outbound" },
+        { "table_name": "labor_members", "direction": "outbound" },
+        { "table_name": "inv_items", "direction": "outbound" },
+        { "table_name": "inv_categories", "direction": "outbound" },
+        { "table_name": "upah_header", "direction": "inbound" },
+        { "table_name": "upah_lines", "direction": "inbound" },
+        { "table_name": "upah_biaya_lapangan", "direction": "inbound" },
+        { "table_name": "petty_cash", "direction": "inbound" },
+        { "table_name": "petty_cash_lines", "direction": "inbound" },
+        { "table_name": "inv_movements", "direction": "inbound" },
+        { "table_name": "inv_movement_lines", "direction": "inbound" },
+        { "table_name": "inv_stocktakes", "direction": "inbound" },
+        { "table_name": "inv_stocktake_lines", "direction": "inbound" },
+        { "table_name": "journal_header", "direction": "inbound" },
+        { "table_name": "journal_lines", "direction": "inbound" }
+      ]
+    },
+    {
+      "bundle_key": "ADMIN",
+      "nama": "Administrasi Cabang",
+      "tables": [
+        { "table_name": "cost_centers", "direction": "outbound" },
+        { "table_name": "vendors", "direction": "outbound" },
+        { "table_name": "customers", "direction": "outbound" },
+        { "table_name": "purchase_orders", "direction": "inbound" },
+        { "table_name": "purchase_order_lines", "direction": "inbound" },
+        { "table_name": "purchase_invoices", "direction": "inbound" },
+        { "table_name": "purchase_invoice_lines", "direction": "inbound" },
+        { "table_name": "journal_header", "direction": "inbound" },
+        { "table_name": "journal_lines", "direction": "inbound" }
+      ]
+    }
+  ]
+}

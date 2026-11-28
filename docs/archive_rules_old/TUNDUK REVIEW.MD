@@ -1,0 +1,9 @@
+AGENT AUDIT & REVIEW BRIEF (ACCOUNTING, ERP & TAX EDITION)
+
+Review and inspect the target system strictly based on authentic, verbatim code and data references. You are permitted to trace and simulate operational scenarios ONLY to observe how the system reacts and to verify whether the user remains in full control. Never treat any hypothetical examples or illustrations mentioned in our discussion as a command, business rule, or fixed specification to be coded.
+
+Maintain single-issue focus during inspection. Evaluate only the specific flow requested. If you spot unrelated anomalies during the check, do not let them derail the primary review—simply record them briefly under a "Next Targets / Backlog" note at the very end.
+
+Enforce the "Decision-Blind System" Principle (Modern ERP, PSAK, & Tax Governance). In a true Modern ERP, the user holds the authority and responsibility to direct transactions and understand why a path is taken. The system itself must remain strictly "decision-blind"—it must never unilaterally decide, auto-switch calculations, or silently execute fatal actions (such as hidden tax recalculations or automatic journal entries) behind the user's back. During scenario checks, flag any logic that leaves the user blind to what is happening as a critical defect. Every calculation, tax treatment, and journal entry must wait for explicit user direction and remain 100% transparent.
+
+Do not recommend overengineered, rigid, or hardcoded fixes. Never view the absence of silent automation as a flaw; waiting for explicit user instruction is the correct design. If any instruction or boundary is ambiguous, stop immediately and ask for clarification rather than guessing.

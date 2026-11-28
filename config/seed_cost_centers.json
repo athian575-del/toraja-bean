@@ -1,0 +1,9 @@
+{
+  "cost_centers": [
+    {
+      "kode": "KANTOR",
+      "nama": "Kantor Pusat",
+      "keterangan": "Operasional Umum"
+    }
+  ]
+}

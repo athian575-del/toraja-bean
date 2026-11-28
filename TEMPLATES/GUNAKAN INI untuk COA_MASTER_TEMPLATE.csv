@@ -1,0 +1,99 @@
+﻿kategori_*,parent_*,child_*,nama_*,category_id,kode_induk,is_contra,keterangan,normal_balance,report_type
+1,1000,,KAS & SETARA KAS,1,01-1000,0,Grup Kas,D,BS
+1,1000,1,Kas Kantor,1,01-1000,0,Kas tunai operasional harian,D,BS
+1,1000,2,Kas Kecil Proyek / Lapangan,1,01-1000,0,Petty cash untuk keperluan lapangan,D,BS
+1,1100,,BANK,1,01-1100,0,Grup Rekening Bank,D,BS
+1,1100,1,Bank Operasional,1,01-1100,0,Rekening utama transaksi vendor & klien,D,BS
+1,1100,2,Bank Payroll,1,01-1100,0,Rekening khusus gaji karyawan,D,BS
+1,1200,,PIUTANG USAHA,1,01-1200,0,Grup Piutang Klien,D,BS
+1,1200,1,Piutang Termin Proyek,1,01-1200,0,Tagihan progress billing per termin,D,BS
+1,1200,2,Piutang Penjualan Furniture,1,01-1200,0,Tagihan furniture custom yang belum lunas,D,BS
+1,1200,3,Cadangan Kerugian Piutang,1,01-1200,1,Akun kontra — estimasi piutang macet,D,BS
+1,1300,,PIUTANG RETENSI,1,01-1300,0,Grup Retensi Kontraktor,D,BS
+1,1300,1,Piutang Retensi Proyek,1,01-1300,0,5–10% ditahan klien selama masa garansi,D,BS
+1,1400,,PERSEDIAAN & WIP,1,01-1400,0,Grup Material & Barang Dalam Proses,D,BS
+1,1400,1,Persediaan Material Workshop,1,01-1400,0,"HPL, kayu, besi, fitting — belum terpakai",D,BS
+1,1400,2,Pekerjaan Dalam Proses (WIP),1,01-1400,0,Furniture custom yang sedang diproduksi,D,BS
+1,1500,,UANG MUKA & PAJAK DIBAYAR DIMUKA,1,01-1500,0,Grup Aset Lancar Lainnya,D,BS
+1,1500,1,DP ke Supplier / Material,1,01-1500,0,Uang muka pembelian material proyek,D,BS
+1,1500,2,DP ke Subkontraktor,1,01-1500,0,Uang muka jasa subkon sebelum pekerjaan,D,BS
+1,1500,3,PPN Masukan (Pajak Dibayar Dimuka),1,01-1500,0,Hanya jika perusahaan PKP,D,BS
+1,1500,4,PPh Dibayar Dimuka (PPh 25),1,01-1500,0,Angsuran PPh badan bulanan,D,BS
+1,1600,,ASET TETAP,1,01-1600,0,Grup Aset Tidak Lancar,D,BS
+1,1600,1,Peralatan & Mesin Workshop,1,01-1600,0,"Mesin kayu, kompresor, alat potong",D,BS
+1,1600,2,Akumulasi Penyusutan Peralatan,1,01-1600,1,Akun kontra aset tetap peralatan,D,BS
+1,1600,3,Kendaraan Operasional,1,01-1600,0,"Pickup, truk angkut material",D,BS
+1,1600,4,Akumulasi Penyusutan Kendaraan,1,01-1600,1,Akun kontra aset tetap kendaraan,D,BS
+1,1600,5,Inventaris Kantor,1,01-1600,0,"Komputer, meja, kursi, printer",D,BS
+1,1600,6,Akumulasi Penyusutan Inventaris,1,01-1600,1,Akun kontra aset tetap inventaris,D,BS
+2,2000,,HUTANG USAHA,2,Feb-00,0,Hutang ke supplier material,K,BS
+2,2000,1,Hutang Supplier Toko Bangunan,2,Feb-00,0,"Material besi, cat, keramik, dll",K,BS
+2,2000,2,Hutang Supplier Workshop,2,Feb-00,0,"HPL, kayu, fitting furniture",K,BS
+2,2100,,HUTANG SUBKONTRAKTOR,2,Feb-00,0,Hutang ke pemborong spesialis,K,BS
+2,2100,1,Hutang Jasa Subkon Proyek,2,Feb-00,0,"AC, plafon, mekanikal, elektrikal",K,BS
+2,2200,,DEPOSIT & UANG MUKA PELANGGAN,2,Feb-00,0,Kewajiban dari DP yang diterima,K,BS
+2,2200,1,DP Proyek Konstruksi / Fit-Out,2,Feb-00,0,Diakui sebagai pendapatan sesuai progress,K,BS
+2,2200,2,DP Pesanan Furniture Custom,2,Feb-00,0,Diakui saat barang dikirim / diterima,K,BS
+2,2300,,HUTANG PAJAK,2,Feb-00,0,Grup Kewajiban Pajak,K,BS
+2,2300,1,Hutang PPN Keluaran,2,Feb-00,0,Hanya jika PKP — PPN dipungut dari klien,K,BS
+2,2300,2,Hutang PPh 21 — Karyawan,2,Feb-00,0,Potongan PPh 21 yang belum disetor,K,BS
+2,2300,3,Hutang PPh 23 — Jasa,2,Feb-00,0,Pemotongan atas jasa subkon/konsultan,K,BS
+2,2300,4,Hutang PPh 4(2) — Konstruksi,2,Feb-00,0,"Pajak final atas jasa konstruksi 2,65%",K,BS
+2,2400,,HUTANG GAJI & BPJS,2,Feb-00,0,Kewajiban kepada karyawan,K,BS
+2,2400,1,Hutang Gaji Karyawan,2,Feb-00,0,Gaji bulan berjalan yang belum dibayar,K,BS
+2,2400,2,Hutang BPJS Ketenagakerjaan,2,Feb-00,0,Iuran JHT + JP — porsi perusahaan,K,BS
+2,2400,3,Hutang BPJS Kesehatan,2,Feb-00,0,Iuran kesehatan — porsi perusahaan,K,BS
+2,2500,,PINJAMAN BANK,2,Feb-00,0,Fasilitas kredit perbankan,K,BS
+2,2500,1,Hutang Bank Jangka Pendek (< 1 thn),2,Feb-00,0,"KMK, overdraft, kredit modal kerja",K,BS
+2,2500,2,Hutang Bank Jangka Panjang (> 1 thn),2,Feb-00,0,KI untuk pembelian alat / kendaraan,K,BS
+3,3000,,EKUITAS / MODAL,3,Mar-00,0,Grup Modal Pemilik,K,BS
+3,3000,1,Modal Saham,3,Mar-00,0,Nilai nominal saham yang ditempatkan dan disetor penuh,K,BS
+3,3000,2,Tambahan Modal Disetor (Agio),3,Mar-00,0,Selisih harga jual saham di atas nilai nominal,K,BS
+3,3000,3,Laba (Rugi) Tahun Berjalan,3,Mar-00,0,Ditutup ke Saldo Laba saat closing akhir tahun,K,BS
+4,4000,,PENDAPATAN JASA PROYEK,4,Apr-00,0,Grup Pendapatan Jasa Konstruksi,K,PL
+4,4000,1,Pendapatan Konstruksi / Fit-Out,4,Apr-00,0,"Proyek renovasi, fit-out komersial",K,PL
+4,4000,2,Pendapatan Jasa Desain Arsitektur,4,Apr-00,0,Fee desain interior / arsitektur,K,PL
+4,4000,3,Pendapatan Jasa Pengawasan (Supervisi),4,Apr-00,0,Fee site supervisor per proyek,K,PL
+4,4100,,PENDAPATAN PENJUALAN FURNITURE,4,Apr-00,0,Grup Penjualan Produk Custom,K,PL
+4,4100,1,Penjualan Kabinet & Furniture Custom,4,Apr-00,0,"Kitchen set, lemari, meja custom",K,PL
+4,4100,2,Penjualan Kusen & Pintu Custom,4,Apr-00,0,"Pintu kayu, aluminium, WPC",K,PL
+4,4200,,PENDAPATAN LAIN-LAIN,4,Apr-00,0,Pendapatan di luar usaha utama,K,PL
+4,4200,1,Pendapatan Bunga Bank,4,Apr-00,0,Jasa giro / bunga deposito,K,PL
+4,4200,2,Pendapatan Lain-lain,4,Apr-00,0,"Penjualan sisa material, dll",K,PL
+5,5000,,HPP PROYEK LAPANGAN,5,May-00,0,Biaya langsung — lokasi proyek,D,PL
+5,5000,1,Beban Material Proyek,5,May-00,0,"Material besi, cat, keramik, dll",D,PL
+5,5000,2,Beban Upah Tukang Harian,5,May-00,0,Mandor dan tukang lapangan,D,PL
+5,5000,3,Beban Jasa Subkontraktor,5,May-00,0,"AC, plafon, mekanikal, elektrikal",D,PL
+5,5000,4,Beban Transportasi Material Proyek,5,May-00,0,Ongkos kirim material ke lokasi,D,PL
+5,5000,5,Beban Sewa Alat Proyek,5,May-00,0,"Scaffolding, alat berat, genset",D,PL
+5,5100,,HPP WORKSHOP / FURNITURE,5,May-00,0,Biaya langsung produksi furniture custom,D,PL
+5,5100,1,"Beban Material Workshop (HPL, Kayu)",5,May-00,0,Bahan baku furniture custom,D,PL
+5,5100,2,Beban Tenaga Kerja Workshop,5,May-00,0,Gaji/upah tukang produksi workshop,D,PL
+5,5100,3,Beban Finishing & Aksesoris,5,May-00,0,"Handle, engsel, kaca, cat furniture",D,PL
+5,5200,,BEBAN GAJI & SDM,5,May-00,0,Biaya personel kantor & manajemen,D,PL
+5,5200,1,Gaji Staf Kantor & Desainer,5,May-00,0,Karyawan tetap non-lapangan,D,PL
+5,5200,2,Tunjangan & Bonus Karyawan,5,May-00,0,"THR, tunjangan transport, makan",D,PL
+5,5200,3,Beban BPJS Ketenagakerjaan (Prsh),5,May-00,0,Porsi iuran BPJS yang ditanggung perusahaan,D,PL
+5,5200,4,Beban BPJS Kesehatan (Prsh),5,May-00,0,Porsi iuran kesehatan perusahaan,D,PL
+5,5300,,BEBAN OPERASIONAL KANTOR,5,May-00,0,Biaya rutin kantor & workshop,D,PL
+5,5300,1,Beban Sewa Kantor / Workshop,5,May-00,0,Sewa tempat usaha per bulan/tahun,D,PL
+5,5300,2,"Beban Listrik, Air & Internet",5,May-00,0,Utilitas kantor dan workshop,D,PL
+5,5300,3,Beban Alat Tulis & Perlengkapan,5,May-00,0,"ATK, tinta printer, kebutuhan kantor",D,PL
+5,5300,4,Beban Telepon & Komunikasi,5,May-00,0,"Pulsa, paket data operasional",D,PL
+5,5400,,BEBAN PEMASARAN,5,May-00,0,Biaya promosi & akuisisi klien,D,PL
+5,5400,1,Beban Iklan & Promosi Digital,5,May-00,0,"Meta Ads, Google Ads, konten kreator",D,PL
+5,5400,2,Beban Portofolio & Presentasi,5,May-00,0,"Cetak brosur, render 3D, maket",D,PL
+5,5400,3,Beban Entertainment & Representasi,5,May-00,0,"Jamuan klien, kunjungan proyek",D,PL
+5,5500,,BEBAN PENYUSUTAN,5,May-00,0,Alokasi penyusutan aset tetap,D,PL
+5,5500,1,Beban Penyusutan Peralatan,5,May-00,0,Sesuai umur ekonomis masing-masing aset,D,PL
+5,5500,2,Beban Penyusutan Kendaraan,5,May-00,0,,D,PL
+5,5500,3,Beban Penyusutan Inventaris Kantor,5,May-00,0,,D,PL
+5,5600,,BEBAN PAJAK & ADMINISTRASI,5,May-00,0,Kewajiban fiskal & biaya administrasi,D,PL
+5,5600,1,Beban PPh 21 Ditanggung Perusahaan,5,May-00,0,Jika gross-up — PPh 21 karyawan ditanggung,D,PL
+5,5600,2,Beban Administrasi Bank,5,May-00,0,"Biaya transfer, administrasi rekening",D,PL
+5,5600,3,Beban Jasa Akuntan / Konsultan Pajak,5,May-00,0,Fee laporan keuangan & SPT tahunan,D,PL
+5,5600,4,Beban PPh Badan,5,May-00,0,Pajak penghasilan badan — 22% dari PKP (PT wajib),D,PL
+5,5700,,BEBAN LAIN-LAIN,5,May-00,0,Beban di luar kategori utama,D,PL
+5,5700,1,Beban Bunga Pinjaman Bank,5,May-00,0,Bunga KMK / KI / overdraft,D,PL
+5,5700,2,Beban Kerugian Selisih Kurs,5,May-00,0,Jika ada transaksi valuta asing,D,PL
+5,5700,3,Beban Lain-lain,5,May-00,0,Pengeluaran tak terduga & non-rutin,D,PL

@@ -1,0 +1,81 @@
+{
+  "module_registry": [
+    {
+      "module_key": "bank",
+      "label": "Perbankan",
+      "is_active": 1
+    },
+    {
+      "module_key": "payroll",
+      "label": "Penggajian",
+      "is_active": 1
+    },
+    {
+      "module_key": "coa",
+      "label": "COA",
+      "is_active": 1
+    },
+    {
+      "module_key": "coa_saldo_awal",
+      "label": "COA - Saldo Awal",
+      "is_active": 1
+    },
+    {
+      "module_key": "kasbon",
+      "label": "Kasbon",
+      "is_active": 1
+    },
+    {
+      "module_key": "fixed_asset",
+      "label": "Aset Tetap",
+      "is_active": 1
+    },
+    {
+      "module_key": "journal",
+      "label": "Jurnal Umum",
+      "is_active": 1
+    },
+    {
+      "module_key": "journal_entry",
+      "label": "Jurnal Umum - Entri Manual",
+      "is_active": 1
+    },
+    {
+      "module_key": "reports",
+      "label": "Laporan",
+      "is_active": 1
+    },
+    {
+      "module_key": "admin",
+      "label": "Admin",
+      "is_active": 1
+    },
+    {
+      "module_key": "settings",
+      "label": "Pengaturan",
+      "is_active": 1
+    },
+    {
+      "module_key": "purchase",
+      "label": "Pembelian",
+      "is_active": 1
+    },
+    {
+      "module_key": "sales",
+      "label": "Penjualan",
+      "is_active": 1
+    },
+    {
+      "module_key": "M-146",
+      "label": "Inventory",
+      "is_active": 1
+    }
+  ],
+  "rab_registry": [
+    {
+      "module_key": "rab",
+      "label": "Rencana Anggaran Biaya",
+      "is_active": 1
+    }
+  ]
+}

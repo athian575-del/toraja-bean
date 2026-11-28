@@ -1,0 +1,36 @@
+{
+  "shortcuts": [
+    {
+      "id": "shortcut-1",
+      "label": "Kas Masuk",
+      "path": "/trx/KM",
+      "icon": "💰",
+      "description": "Catat penerimaan kas",
+      "color": "var(--color-green)"
+    },
+    {
+      "id": "shortcut-2",
+      "label": "Kas Keluar",
+      "path": "/trx/KK",
+      "icon": "💸",
+      "description": "Catat pengeluaran kas",
+      "color": "var(--color-red)"
+    },
+    {
+      "id": "shortcut-3",
+      "label": "Jurnal Umum",
+      "path": "/trx/JU",
+      "icon": "📝",
+      "description": "Catat jurnal manual",
+      "color": "var(--color-blue)"
+    },
+    {
+      "id": "shortcut-4",
+      "label": "Upah Pekerja",
+      "path": "/payroll/upah",
+      "icon": "👷",
+      "description": "Pembayaran upah lapangan",
+      "color": "var(--color-amber)"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "ceplok-graphify": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--with",
+        "graphifyy",
+        "--with",
+        "mcp",
+        "-m",
+        "graphify.serve",
+        "${PLUGIN_ROOT}/../../../graphify-out/graph.json"
+      ],
+      "cwd": "${PLUGIN_ROOT}/../../.."
+    }
+  }
+}

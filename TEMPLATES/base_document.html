@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="{{ renderer_version }}">
+  <title>{{ document.title }} - {{ document.number }}</title>
+  <style>
+    @page { size: A4 {% if document.orientation == 'landscape' or orientation == 'landscape' %}landscape{% else %}portrait{% endif %}; margin: {% if document.compact %}10mm 10mm 9mm{% elif document.orientation == 'landscape' or orientation == 'landscape' %}10mm 12mm 12mm 12mm{% else %}17mm 14mm 16mm{% endif %}; @bottom-left { content: "{{ document.type }} / {{ document.number }}"; font: 8pt Arial, sans-serif; color: #555; } @bottom-right { content: "Halaman " counter(page) " / " counter(pages); font: 8pt Arial, sans-serif; color: #555; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #111; font: 9.5pt Arial, sans-serif; line-height: 1.35; }
+    .watermark { position: fixed; inset: 38% 0 auto; text-align: center; transform: rotate(-28deg); color: rgba(150, 20, 20, .12); font-size: 62pt; font-weight: 700; z-index: -1; }
+    .header { display: grid; grid-template-columns: 1fr auto; gap: 12mm; border-bottom: 2px solid #111; padding-bottom: 4mm; }
+    .branch-name { font-size: 15pt; font-weight: 700; }
+    .branch-detail { color: #444; margin-top: 1mm; white-space: pre-line; }
+    .copy { border: 1px solid #222; padding: 1.5mm 3mm; font-size: 8pt; font-weight: 700; align-self: start; }
+    .document-heading { display: grid; grid-template-columns: 1fr 72mm; gap: 8mm; margin: 7mm 0 5mm; }
+    h1 { font-size: 16pt; margin: 0 0 2mm; }
+    .meta { width: 100%; border-collapse: collapse; }
+    .meta td { padding: .7mm 0; vertical-align: top; }
+    .meta td:first-child { color: #555; width: 28mm; }
+    .status { display: inline-block; border: 1px solid #222; padding: .7mm 2mm; font-weight: 700; }
+    .party { border: 1px solid #aaa; padding: 3mm; margin-bottom: 5mm; }
+    table.lines { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .lines th { background: #e9ecef; border: 1px solid #777; padding: 2mm; text-align: left; }
+    .lines td { border: 1px solid #aaa; padding: 1.8mm 2mm; vertical-align: top; overflow-wrap: anywhere; }
+    .align-right { text-align: right !important; }
+    .align-center { text-align: center !important; }
+    .totals { margin: 4mm 0 0 auto; width: 78mm; border-collapse: collapse; }
+    .totals td { padding: 1.2mm 0 1.2mm 3mm; border-bottom: 1px solid #bbb; }
+    .totals td:last-child { text-align: right; font-weight: 700; }
+    .in-words { border: 1px solid #aaa; padding: 2.5mm; margin-top: 4mm; font-style: italic; }
+    .notes { margin-top: 4mm; white-space: pre-line; }
+    .signatures { display: grid; grid-template-columns: repeat({{ signatures|length if signatures else 1 }}, 1fr); gap: 5mm; margin-top: 14mm; break-inside: avoid; }
+    .signature { text-align: center; min-height: 27mm; }
+    .signature .name { border-top: 1px solid #333; padding-top: 1.5mm; margin-top: 17mm; font-weight: 700; }
+    .metadata { margin-top: 8mm; padding-top: 2mm; border-top: 1px solid #bbb; color: #666; font-size: 7.5pt; }
+    .compact-layout { font-size: 8.5pt; line-height: 1.22; }
+    .compact-layout .header { gap: 8mm; padding-bottom: 2mm; }
+    .compact-layout .branch-name { font-size: 14pt; }
+    .compact-layout .document-heading { gap: 6mm; margin: 4mm 0 3mm; }
+    .compact-layout h1 { font-size: 14pt; margin-bottom: 1mm; }
+    .compact-layout .meta td { padding: .35mm 0; }
+    .compact-layout .party { padding: 2mm; margin-bottom: 3mm; }
+    .compact-layout .lines th { padding: 1.2mm; }
+    .compact-layout .lines td { padding: 1mm 1.2mm; }
+    .compact-layout .totals { margin-top: 2mm; }
+    .compact-layout .totals td { padding: .8mm 0 .8mm 2mm; }
+    .compact-layout .in-words { padding: 1.5mm; margin-top: 2mm; }
+    .compact-layout .notes { margin-top: 2mm; }
+    .compact-layout .signatures { margin-top: 7mm; }
+    .compact-layout .signature { min-height: 21mm; }
+    .compact-layout .signature .name { margin-top: 12mm; }
+    .compact-layout .metadata { margin-top: 3mm; padding-top: 1mm; font-size: 6.5pt; }
+  </style>
+</head>
+<body{% if document.compact %} class="compact-layout"{% endif %}>
+  {% if watermark %}<div class="watermark">{{ watermark }}</div>{% endif %}
+  <header class="header"><div style="display: flex; align-items: center; gap: 4mm;">{% if company_logo %}<img src="{{ company_logo }}" style="max-height: 72px; max-width: 180px; width: auto; height: auto; object-fit: contain;" alt="Logo">{% endif %}<div><div class="branch-name">{{ branch.name }}</div>{% if branch.address %}<div class="branch-detail">{{ branch.address }}</div>{% endif %}{% if branch.contact %}<div class="branch-detail">{{ branch.contact }}</div>{% endif %}</div></div><div class="copy">{{ copy_label }}</div></header>
+  <section class="document-heading"><div><h1>{{ document.title }}</h1>{% if document.subtitle %}<div>{{ document.subtitle }}</div>{% endif %}</div><table class="meta"><tr><td>Nomor</td><td>: {{ document.number }}</td></tr><tr><td>Tanggal</td><td>: {{ document.date }}</td></tr><tr><td>Status</td><td>: <span class="status">{{ document.status }}</span></td></tr>{% for item in document.metadata or [] %}<tr><td>{{ item.label }}</td><td>: {{ item.value }}</td></tr>{% endfor %}</table></section>
+  {% if party %}<section class="party"><strong>{{ party.label }}</strong><br>{{ party.name }}{% if party.code %} ({{ party.code }}){% endif %}{% if party.address %}<div>{{ party.address }}</div>{% endif %}{% if party.tax_id %}<div>NPWP: {{ party.tax_id }}</div>{% endif %}</section>{% endif %}
+  <table class="lines"><thead><tr>{% for column in columns %}<th class="align-{{ column.align or 'left' }}"{% if column.width %} style="width:{{ column.width }}"{% endif %}>{{ column.label }}</th>{% endfor %}</tr></thead><tbody>{% for row in rows %}<tr>{% for column in columns %}<td class="align-{{ column.align or 'left' }}">{% set value = row[column.key] %}{% if column.kind == 'money' %}{% if value is not none and value != '' %}{{ value|format_sen }}{% endif %}{% else %}{{ value if value is not none else '' }}{% endif %}</td>{% endfor %}</tr>{% else %}<tr><td colspan="{{ columns|length }}" class="align-center">Tidak ada rincian</td></tr>{% endfor %}</tbody></table>
+  {% if totals %}<table class="totals">{% for total in totals %}<tr><td>{{ total.label }}</td><td>{% if total.kind == 'money' %}{% if total.value is not none and total.value != '' %}{{ total.value|format_sen }}{% endif %}{% else %}{{ total.value if total.value is not none else '' }}{% endif %}</td></tr>{% endfor %}</table>{% endif %}
+  {% if total_sen is not none %}<div class="in-words"><strong>Terbilang:</strong> {{ total_sen|terbilang_rupiah }}</div>{% endif %}
+  {% if notes %}<div class="notes"><strong>Catatan:</strong><br>{{ notes }}</div>{% endif %}
+  <section class="signatures">{% for signature in signatures %}<div class="signature"><div>{{ signature.role }}</div><div class="name">{{ signature.name or '(................................)' }}</div>{% if signature.identifier %}<div>{{ signature.identifier }}</div>{% endif %}</div>{% endfor %}</section>
+  <footer class="metadata">Renderer: {{ renderer_version }}{% if generated_at %} | Dibuat: {{ generated_at }}{% endif %}{% if generated_by %} | Oleh: {{ generated_by }}{% endif %}</footer>
+</body>
+</html>

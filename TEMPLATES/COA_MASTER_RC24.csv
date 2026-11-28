@@ -1,0 +1,125 @@
+kategori_*,parent_*,child_*,nama_*,category_id,kode_induk,is_contra,keterangan
+1,100,,KAS DAN BANK,1,1-100,0,Grup Kas dan Bank
+1,100,01,Kas di Tangan,1,1-100,0,
+1,100,02,Kas Kecil Proyek,1,1-100,0,
+1,100,11,Bank - Rekening Operasional,1,1-100,0,
+1,100,12,Bank - Rekening Proyek,1,1-100,0,
+1,110,,PIUTANG USAHA & RETENSI,1,1-110,0,Grup Piutang
+1,110,01,Piutang Kontrak - Termin,1,1-110,0,
+1,110,02,Piutang Retensi,1,1-110,0,
+1,110,03,Cadangan Kerugian Piutang,1,1-110,1,Akun Kontra Piutang
+1,120,,PERSEDIAAN & WIP,1,1-120,0,Grup Persediaan
+1,120,01,Material di Lokasi Proyek,1,1-120,0,
+1,120,02,Biaya Langsung Proyek - WIP,1,1-120,0,Pekerjaan Dalam Proses
+1,120,03,Material dalam Perjalanan (GIT),1,1-120,0,Goods in Transit
+1,120,04,Penyisihan Penurunan Nilai WIP,1,1-120,1,WIP Impairment
+1,130,,TAGIHAN & UANG MUKA,1,1-130,0,Grup Tagihan & UM
+1,130,01,Tagihan Uang Muka kepada Klien,1,1-130,0,
+1,130,02,Uang Muka kepada Subkontraktor,1,1-130,0,
+1,130,03,Uang Muka Pembelian Material,1,1-130,0,
+1,130,11,Pendapatan Belum Ditagih (Unbilled),1,1-130,0,Unbilled Revenue
+1,130,12,Kasbon Karyawan (Staff),1,1-130,0,
+1,130,13,Kasbon Pekerja Harian (Tukang),1,1-130,0,
+1,140,,PAJAK DIBAYAR DIMUKA,1,1-140,0,Grup Pajak Dimuka
+1,140,01,PPN Masukan,1,1-140,0,
+1,140,02,PPh Dibayar Dimuka,1,1-140,0,
+1,140,11,Pajak Tangguhan - Aset,1,1-140,0,Deferred Tax Asset
+1,150,,ASET TETAP,1,1-150,0,Grup Aset Tetap
+1,150,01,Tanah dan Bangunan Kantor,1,1-150,0,
+1,150,02,Akumulasi Penyusutan Bangunan,1,1-150,1,Akun Kontra Aset
+1,150,11,Kendaraan Operasional,1,1-150,0,
+1,150,12,Akumulasi Penyusutan Kendaraan,1,1-150,1,Akun Kontra Aset
+1,150,21,Alat Berat dan Mesin,1,1-150,0,
+1,150,22,Akumulasi Penyusutan Alat Berat,1,1-150,1,Akun Kontra Aset
+1,150,31,Peralatan Kerja dan Perancah,1,1-150,0,
+1,150,32,Akumulasi Penyusutan Peralatan,1,1-150,1,Akun Kontra Aset
+1,150,41,Inventaris Kantor,1,1-150,0,
+1,150,42,Akumulasi Penyusutan Inventaris,1,1-150,1,Akun Kontra Aset
+1,160,,ASET LAIN-LAIN,1,1-160,0,Grup Aset Lain-lain
+1,160,01,Aset Tidak Berwujud (Software/Lisensi),1,1-160,0,
+1,160,02,Akumulasi Amortisasi Software,1,1-160,1,Akun Kontra Aset
+1,160,11,Piutang Antar Cabang (Intercompany),1,1-160,0,
+2,200,,HUTANG USAHA & SUBKON,2,2-200,0,Grup Hutang Usaha
+2,200,01,Hutang Material - Pemasok,2,2-200,0,
+2,200,02,Hutang Subkontraktor,2,2-200,0,
+2,200,03,Hutang Retensi - Subkontraktor,2,2-200,0,
+2,210,,HUTANG GAJI & IMBALAN KERJA,2,2-210,0,Grup Hutang Gaji
+2,210,01,Hutang Gaji Karyawan Tetap,2,2-210,0,
+2,210,02,Hutang Upah Harian Pekerja (Tukang),2,2-210,0,
+2,210,11,Hutang BPJS Kesehatan,2,2-210,0,
+2,210,12,Hutang BPJS Ketenagakerjaan,2,2-210,0,
+2,220,,HUTANG PAJAK,2,2-220,0,Grup Hutang Pajak
+2,220,01,PPN Keluaran,2,2-220,0,
+2,220,02,Hutang PPh 21 (Karyawan/Tukang),2,2-220,0,
+2,220,03,Hutang PPh 23 (Jasa Subkon),2,2-220,0,
+2,220,04,Hutang PPh 4 ayat 2 (Konstruksi),2,2-220,0,
+2,220,05,Hutang Pajak Badan (PPh 25/29),2,2-220,0,
+2,220,06,Hutang PPN KMS (Membangun Sendiri),2,2-220,0,Pajak Khusus Konstruksi
+2,220,11,Pajak Tangguhan - Liabilitas,2,2-220,0,Deferred Tax Liability
+2,230,,PENDAPATAN DITERIMA DIMUKA,2,2-230,0,Grup Uang Muka Klien
+2,230,01,Uang Muka Diterima - Kontrak,2,2-230,0,
+2,240,,HUTANG JANGKA PANJANG,2,2-240,0,Grup Hutang Jk Panjang
+2,240,01,Hutang Bank Jangka Panjang,2,2-240,0,
+2,240,02,Hutang Leasing Alat Berat,2,2-240,0,
+2,240,03,Hutang Pembiayaan Konsumen (Leasing),2,2-240,0,Cicilan Kendaraan Ops
+2,250,,KEWAJIBAN ESTIMASI & CADANGAN,2,2-250,0,Grup Cadangan Korporat
+2,250,01,Cadangan Biaya Garansi,2,2-250,0,Warranty Provision
+2,250,02,Cadangan Imbalan Kerja (Pesangon),2,2-250,0,Kewajiban PSAK 24
+2,250,11,Hutang Antar Cabang (Intercompany),2,2-250,0,
+3,300,,MODAL DISETOR,3,3-300,0,Grup Modal
+3,300,01,Modal Saham,3,3-300,0,
+3,300,11,Tambahan Modal Disetor (Agio),3,3-300,0,
+3,310,,SALDO LABA & SURPLUS,3,3-310,0,Grup Laba Ditahan
+3,310,01,Saldo Laba Ditahan,3,3-310,0,
+3,310,02,Laba (Rugi) Tahun Berjalan,3,3-310,0,
+3,310,11,Surplus Revaluasi Aset Tetap,3,3-310,0,Dari COAnew
+3,310,12,Selisih Kurs Penjabaran,3,3-310,0,Dari COAnew
+4,400,,PENDAPATAN KONTRAK & JASA,4,4-400,0,Grup Pendapatan Ops
+4,400,01,Pendapatan Kontrak - Termin,4,4-400,0,
+4,400,02,Pendapatan Kontrak - Retensi,4,4-400,0,
+4,400,03,Pendapatan Kontrak - Klaim Tambah,4,4-400,0,
+4,400,11,Pendapatan Jasa Desain Interior,4,4-400,0,Dari COAnew
+4,400,12,Pendapatan Jasa Arsitektur,4,4-400,0,Dari COAnew
+4,400,99,Pengurangan Kontrak (Pekerjaan Kurang),4,4-400,1,Akun Kontra Pendapatan
+4,410,,PENDAPATAN LAIN-LAIN,4,4-410,0,Grup Pendapatan Non-Ops
+4,410,01,Pendapatan Sewa Alat,4,4-410,0,
+4,410,02,Pendapatan Bunga,4,4-410,0,
+4,410,03,Keuntungan Penjualan Aset,4,4-410,0,
+4,410,04,Pendapatan Penjualan Sisa Material,4,4-410,0,Scrap/Waste Revenue
+4,410,11,Pos Luar Biasa - Keuntungan,4,4-410,0,Dari COAnew
+5,500,,BIAYA LANGSUNG PROYEK (HPP),5,5-500,0,Grup HPP
+5,500,01,Biaya Material / Bahan Baku,5,5-500,0,
+5,500,02,Biaya Upah Tenaga Kerja Harian,5,5-500,0,
+5,500,03,Biaya Subkontraktor,5,5-500,0,
+5,500,04,Biaya Sewa Alat Berat,5,5-500,0,
+5,500,05,Biaya Transportasi dan Angkut,5,5-500,0,
+5,500,06,Biaya Keamanan Lokasi,5,5-500,0,
+5,500,07,Biaya K3 dan APD,5,5-500,0,
+5,500,08,Biaya Asuransi Proyek (CAR),5,5-500,0,
+5,500,09,Biaya Konsumsi dan BBM Proyek,5,5-500,0,
+5,500,10,Biaya Kerusakan & Kehilangan Material,5,5-500,0,Shrinkage Lapangan
+5,500,11,Biaya Lain-lain Langsung Proyek,5,5-500,0,
+5,510,,BIAYA OVERHEAD PROYEK,5,5-510,0,Grup Overhead Proyek
+5,510,01,Gaji Staf Proyek (Site Manager, dll),5,5-510,0,
+5,510,02,Biaya Pengukuran dan Uji Terima,5,5-510,0,
+5,510,03,Biaya Gambar dan Dokumen Teknis,5,5-510,0,
+5,510,04,Biaya Perizinan Proyek (IMB, dll),5,5-510,0,
+5,510,05,Biaya Penyusutan Alat Proyek,5,5-510,0,
+5,520,,BEBAN OPERASIONAL KANTOR,5,5-520,0,Grup Beban Kantor
+5,520,01,Gaji dan Tunjangan Staf Kantor,5,5-520,0,
+5,520,02,Beban BPJS Perusahaan (Kantor),5,5-520,0,
+5,520,03,Beban Sewa Kantor,5,5-520,0,
+5,520,04,Beban Utilitas Kantor (Listrik/Air),5,5-520,0,
+5,520,05,Beban Perlengkapan Kantor,5,5-520,0,
+5,520,06,Beban Pemasaran dan Tender,5,5-520,0,
+5,520,07,Beban Perjalanan Dinas,5,5-520,0,
+5,520,08,Beban Penyusutan Aset Kantor,5,5-520,0,
+5,520,09,Beban Administrasi dan Umum,5,5-520,0,
+5,590,,BEBAN LAIN-LAIN & PAJAK,5,5-590,0,Grup Beban Non-Ops
+5,590,01,Beban Bunga Pinjaman,5,5-590,0,
+5,590,02,Beban Administrasi Bank,5,5-590,0,
+5,590,03,Beban Jaminan Bank (Bank Garansi),5,5-590,0,
+5,590,04,Beban PPh Final Konstruksi (Ps 4 ayat 2),5,5-590,0,
+5,590,05,Beban PPh Badan,5,5-590,0,
+5,590,06,Beban Denda dan Penalti Kontrak,5,5-590,0,
+5,590,11,Pos Luar Biasa - Kerugian,5,5-590,0,Dari COAnew
